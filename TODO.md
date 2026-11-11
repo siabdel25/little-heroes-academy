@@ -7,11 +7,12 @@ Légende : 🔴 prioritaire · 🟡 important · 🟢 plus tard · 👤 demande 
 ## A. Mise en route (v0.4)
 
 - [x] 🔴 Lancer `npm install && npm run build`, lire le code, jouer un niveau de chaque monde. Noter tout ce qui cloche en bas de ce fichier. *(Fait : build OK, un niveau joué par monde ; seul `src/audio.js` a été relu en détail, le reste du code reste à découvrir au fil des tâches. Retours en bas de ce fichier.)*
-- [ ] 🔴 **Tests automatiques.** Ajouter Vitest (génération) et Playwright (parcours) :
+- [x] 🔴 **Tests automatiques.** Ajouter Vitest (génération) et Playwright (parcours) :
   - générer 300 fois chaque niveau de chaque monde : 5 quiz, 5 paires, 3 portes, 4 questions du boss (ou 4 mots), 3 choix par question, pas de doublon, `answer` valide ;
   - parcours complet d'un niveau par monde (quiz, association, carte avec recherche de chemin, boss) ;
   - vérifier que toutes les cartes de `maps` sont complètes depuis `S`.
   Brancher sur `npm test`.
+  *(Fait, branche `tests-auto`. `npm run test:unit` : 143 tests Vitest en 0,3 s (`tests/levels.test.js`, `tests/maps.test.js`). `npm run test:e2e` : 9 parcours Playwright en ~25 s (`e2e/`), ou les 19 niveaux avec `E2E_ALL=1` en ~1 min. `npm test` lance les deux. Les parcours vérifient aussi : aucune erreur JavaScript, aucun appel vers un site extérieur, « Presque ! Essaie encore ! » sans jamais « perdu », déblocage du niveau suivant et sauvegarde. Les tests ont été éprouvés en cassant volontairement le contenu et le code : ils échouent bien. Les 19 niveaux, jouables 300 fois chacun, n'ont révélé aucun défaut de génération.)*
 - [ ] 🔴 👤 **Essai sur une vraie tablette** (propriétaire) : son, voix arabe, taille des boutons, portrait/paysage. Corriger ce qui ressort. Ajouter les retours dans la section « Retours des essais » plus bas.
 - [ ] 🟡 Nettoyer `src/audio.js` : retirer le code `window.claude…` (voix de la démo hébergée) et garder Web Speech API.
 - [ ] 🟡 Détecter l'absence de voix arabe (`speechSynthesis.getVoices()`) et l'indiquer au parent dans l'espace parent (« Pas de voix arabe sur cet appareil »), sans jamais gêner l'enfant : le texte et la translittération restent affichés.

@@ -78,6 +78,20 @@ Tout est dans `src/content.json`.
 - Dessiner une carte : 7 lignes de 9 caractères dans `maps`. `#` mur, `.` chemin, `S` départ, `G` trésor, `A` `B` `C` les 3 portes, `D` boussole, `*` étoile.
 - Ajouter un niveau : une entrée dans `levels` d'un monde, dans `src/levels.js`.
 
+## Tests
+
+```bash
+npm test                 # tout : tests unitaires puis parcours dans le navigateur
+npm run test:unit        # Vitest : génère 300 fois chaque niveau, contrôle toutes les cartes (rapide)
+npm run test:e2e         # Playwright : joue des niveaux de bout en bout dans un vrai navigateur
+```
+
+- `tests/` : génération des niveaux (5 quiz, 5 paires, 3 portes, 4 questions d'ami ou 4 mots, 3 choix sans doublon, bonne réponse valide) et cartes (7×9, symboles connus, tout atteignable depuis `S`, portes accessibles sans traverser le trésor).
+- `e2e/` : un « joueur automatique » (`jeu.js`) joue chaque épreuve, y compris la carte au trésor (recherche de chemin, énigmes, boussole). Il vérifie aussi qu'il n'y a aucune erreur JavaScript ni appel vers un site extérieur.
+- Première fois sur une machine : `npx playwright install chromium`. Pour utiliser le Google Chrome déjà installé : `PW_CHANNEL=chrome npm run test:e2e`.
+- Par défaut, 7 niveaux sont joués (un par monde, plus un de chaque autre sorte d'épreuve). `E2E_ALL=1 npm run test:e2e` joue les 19 niveaux (environ 1 minute).
+- Ces tests **ne vérifient ni le son, ni la voix, ni l'affichage sur tablette** : cela se contrôle à la main sur un vrai appareil.
+
 ## Mettre en ligne
 
 `npm run build` crée `dist/`. Glissez ce dossier sur https://app.netlify.com/drop pour obtenir un lien à ouvrir sur la tablette. Le dossier `public/audio/` (récitations mp3) est inclus dans le build.
