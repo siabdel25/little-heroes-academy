@@ -1,0 +1,1124 @@
+{
+ "letters": [
+  {
+   "ar": "ا",
+   "name": "alif",
+   "say": "ألف",
+   "word": {
+    "ar": "أسد",
+    "tr": "asad",
+    "fr": "lion",
+    "emoji": "🦁",
+    "vow": "أَسَد"
+   }
+  },
+  {
+   "ar": "ب",
+   "name": "bâ",
+   "say": "باء",
+   "word": {
+    "ar": "باب",
+    "tr": "bâb",
+    "fr": "porte",
+    "emoji": "🚪",
+    "vow": "بَاب"
+   }
+  },
+  {
+   "ar": "ت",
+   "name": "tâ",
+   "say": "تاء",
+   "word": {
+    "ar": "تفاحة",
+    "tr": "tuffâha",
+    "fr": "pomme",
+    "emoji": "🍎",
+    "vow": "تُفَّاحَة"
+   }
+  },
+  {
+   "ar": "ث",
+   "name": "thâ",
+   "say": "ثاء",
+   "word": {
+    "ar": "ثعلب",
+    "tr": "thaʿlab",
+    "fr": "renard",
+    "emoji": "🦊",
+    "vow": "ثَعْلَب"
+   }
+  },
+  {
+   "ar": "ج",
+   "name": "jîm",
+   "say": "جيم",
+   "word": {
+    "ar": "جمل",
+    "tr": "jamal",
+    "fr": "chameau",
+    "emoji": "🐪",
+    "vow": "جَمَل"
+   }
+  },
+  {
+   "ar": "ح",
+   "name": "hâ",
+   "say": "حاء",
+   "word": {
+    "ar": "حصان",
+    "tr": "hisân",
+    "fr": "cheval",
+    "emoji": "🐴",
+    "vow": "حِصَان"
+   }
+  },
+  {
+   "ar": "خ",
+   "name": "khâ",
+   "say": "خاء",
+   "word": {
+    "ar": "خبز",
+    "tr": "khubz",
+    "fr": "pain",
+    "emoji": "🍞",
+    "vow": "خُبْز"
+   }
+  },
+  {
+   "ar": "د",
+   "name": "dâl",
+   "say": "دال",
+   "word": {
+    "ar": "دب",
+    "tr": "dubb",
+    "fr": "ours",
+    "emoji": "🐻",
+    "vow": "دُبّ"
+   }
+  },
+  {
+   "ar": "ذ",
+   "name": "dhâl",
+   "say": "ذال",
+   "word": {
+    "ar": "ذرة",
+    "tr": "dhura",
+    "fr": "maïs",
+    "emoji": "🌽",
+    "vow": "ذُرَة"
+   }
+  },
+  {
+   "ar": "ر",
+   "name": "râ",
+   "say": "راء",
+   "word": {
+    "ar": "ريشة",
+    "tr": "rîsha",
+    "fr": "plume",
+    "emoji": "🪶",
+    "vow": "رِيشَة"
+   }
+  },
+  {
+   "ar": "ز",
+   "name": "zây",
+   "say": "زاي",
+   "word": {
+    "ar": "زرافة",
+    "tr": "zarâfa",
+    "fr": "girafe",
+    "emoji": "🦒",
+    "vow": "زَرَافَة"
+   }
+  },
+  {
+   "ar": "س",
+   "name": "sîn",
+   "say": "سين",
+   "word": {
+    "ar": "سمكة",
+    "tr": "samaka",
+    "fr": "poisson",
+    "emoji": "🐟",
+    "vow": "سَمَكَة"
+   }
+  },
+  {
+   "ar": "ش",
+   "name": "shîn",
+   "say": "شين",
+   "word": {
+    "ar": "شمس",
+    "tr": "shams",
+    "fr": "soleil",
+    "emoji": "☀️",
+    "vow": "شَمْس"
+   }
+  },
+  {
+   "ar": "ص",
+   "name": "sâd",
+   "say": "صاد",
+   "word": {
+    "ar": "صقر",
+    "tr": "saqr",
+    "fr": "faucon",
+    "emoji": "🦅",
+    "vow": "صَقْر"
+   }
+  },
+  {
+   "ar": "ض",
+   "name": "dâd",
+   "say": "ضاد",
+   "word": {
+    "ar": "ضفدع",
+    "tr": "difdaʿ",
+    "fr": "grenouille",
+    "emoji": "🐸",
+    "vow": "ضِفْدَع"
+   }
+  },
+  {
+   "ar": "ط",
+   "name": "tâ’",
+   "say": "طاء",
+   "word": {
+    "ar": "طائرة",
+    "tr": "tâ’ira",
+    "fr": "avion",
+    "emoji": "✈️",
+    "vow": "طَائِرَة"
+   }
+  },
+  {
+   "ar": "ظ",
+   "name": "zâ’",
+   "say": "ظاء",
+   "word": {
+    "ar": "ظرف",
+    "tr": "zarf",
+    "fr": "enveloppe",
+    "emoji": "✉️",
+    "vow": "ظَرْف"
+   }
+  },
+  {
+   "ar": "ع",
+   "name": "ʿayn",
+   "say": "عين",
+   "word": {
+    "ar": "عنب",
+    "tr": "ʿinab",
+    "fr": "raisin",
+    "emoji": "🍇",
+    "vow": "عِنَب"
+   }
+  },
+  {
+   "ar": "غ",
+   "name": "ghayn",
+   "say": "غين",
+   "word": {
+    "ar": "غيمة",
+    "tr": "ghayma",
+    "fr": "nuage",
+    "emoji": "☁️",
+    "vow": "غَيْمَة"
+   }
+  },
+  {
+   "ar": "ف",
+   "name": "fâ",
+   "say": "فاء",
+   "word": {
+    "ar": "فيل",
+    "tr": "fîl",
+    "fr": "éléphant",
+    "emoji": "🐘",
+    "vow": "فِيل"
+   }
+  },
+  {
+   "ar": "ق",
+   "name": "qâf",
+   "say": "قاف",
+   "word": {
+    "ar": "قمر",
+    "tr": "qamar",
+    "fr": "lune",
+    "emoji": "🌙",
+    "vow": "قَمَر"
+   }
+  },
+  {
+   "ar": "ك",
+   "name": "kâf",
+   "say": "كاف",
+   "word": {
+    "ar": "كتاب",
+    "tr": "kitâb",
+    "fr": "livre",
+    "emoji": "📖",
+    "vow": "كِتَاب"
+   }
+  },
+  {
+   "ar": "ل",
+   "name": "lâm",
+   "say": "لام",
+   "word": {
+    "ar": "ليمون",
+    "tr": "laymoûn",
+    "fr": "citron",
+    "emoji": "🍋",
+    "vow": "لَيْمُون"
+   }
+  },
+  {
+   "ar": "م",
+   "name": "mîm",
+   "say": "ميم",
+   "word": {
+    "ar": "موز",
+    "tr": "mawz",
+    "fr": "banane",
+    "emoji": "🍌",
+    "vow": "مَوْز"
+   }
+  },
+  {
+   "ar": "ن",
+   "name": "noûn",
+   "say": "نون",
+   "word": {
+    "ar": "نجمة",
+    "tr": "najma",
+    "fr": "étoile",
+    "emoji": "⭐",
+    "vow": "نَجْمَة"
+   }
+  },
+  {
+   "ar": "ه",
+   "name": "hâ’",
+   "say": "هاء",
+   "word": {
+    "ar": "هدية",
+    "tr": "hadiyya",
+    "fr": "cadeau",
+    "emoji": "🎁",
+    "vow": "هَدِيَّة"
+   }
+  },
+  {
+   "ar": "و",
+   "name": "wâw",
+   "say": "واو",
+   "word": {
+    "ar": "وردة",
+    "tr": "warda",
+    "fr": "rose",
+    "emoji": "🌹",
+    "vow": "وَرْدَة"
+   }
+  },
+  {
+   "ar": "ي",
+   "name": "yâ",
+   "say": "ياء",
+   "word": {
+    "ar": "يد",
+    "tr": "yad",
+    "fr": "main",
+    "emoji": "✋",
+    "vow": "يَد"
+   }
+  }
+ ],
+ "englishAnimals": [
+  {
+   "en": "cat",
+   "fr": "chat",
+   "emoji": "🐱"
+  },
+  {
+   "en": "dog",
+   "fr": "chien",
+   "emoji": "🐶"
+  },
+  {
+   "en": "bird",
+   "fr": "oiseau",
+   "emoji": "🐦"
+  },
+  {
+   "en": "fish",
+   "fr": "poisson",
+   "emoji": "🐟"
+  },
+  {
+   "en": "lion",
+   "fr": "lion",
+   "emoji": "🦁"
+  },
+  {
+   "en": "horse",
+   "fr": "cheval",
+   "emoji": "🐴"
+  },
+  {
+   "en": "rabbit",
+   "fr": "lapin",
+   "emoji": "🐰"
+  },
+  {
+   "en": "cow",
+   "fr": "vache",
+   "emoji": "🐮"
+  }
+ ],
+ "islamQuestions": [
+  {
+   "q": "Que dit-on pour dire bonjour ?",
+   "choices": [
+    "As-salâmu ʿalaykum",
+    "Bismillah",
+    "Al-hamdu lillah"
+   ],
+   "ar": "السلام عليكم",
+   "info": "Cela veut dire : « Que la paix soit sur vous »."
+  },
+  {
+   "q": "Que répond-on à « As-salâmu ʿalaykum » ?",
+   "choices": [
+    "Wa ʿalaykum as-salâm",
+    "In shâ’ Allah",
+    "Bismillah"
+   ],
+   "ar": "وعليكم السلام",
+   "info": "Cela veut dire : « Et que la paix soit sur vous aussi »."
+  },
+  {
+   "q": "Que dit-on avant de manger ?",
+   "choices": [
+    "Bismillah",
+    "Al-hamdu lillah",
+    "As-salâmu ʿalaykum"
+   ],
+   "ar": "بسم الله",
+   "info": "Cela veut dire : « Au nom d'Allah »."
+  },
+  {
+   "q": "Que dit-on pour remercier Allah ?",
+   "choices": [
+    "Al-hamdu lillah",
+    "Bismillah",
+    "In shâ’ Allah"
+   ],
+   "ar": "الحمد لله",
+   "info": "Cela veut dire : « Louange à Allah »."
+  },
+  {
+   "q": "Que dit-on quand on parle de ce qu'on fera demain ?",
+   "choices": [
+    "In shâ’ Allah",
+    "Al-hamdu lillah",
+    "As-salâmu ʿalaykum"
+   ],
+   "ar": "إن شاء الله",
+   "info": "Cela veut dire : « Si Allah le veut »."
+  },
+  {
+   "q": "Combien y a-t-il de piliers de l'islam ?",
+   "choices": [
+    "5",
+    "3",
+    "7"
+   ],
+   "info": "L'attestation de foi, la prière, l'aumône, le jeûne du Ramadan et le pèlerinage."
+  },
+  {
+   "q": "Combien de prières fait-on chaque jour ?",
+   "choices": [
+    "5",
+    "2",
+    "4"
+   ],
+   "info": "Fajr, Dhouhr, ʿAsr, Maghrib et ʿIshâ’."
+  },
+  {
+   "q": "Pendant quel mois les musulmans jeûnent-ils ?",
+   "choices": [
+    "Ramadan",
+    "Chaʿbâne",
+    "Mouharram"
+   ],
+   "ar": "رمضان",
+   "info": "Pendant le Ramadan, les grands jeûnent du lever au coucher du soleil."
+  },
+  {
+   "q": "Quel est le livre sacré des musulmans ?",
+   "choices": [
+    "Le Coran",
+    "Le dictionnaire",
+    "Le journal"
+   ],
+   "ar": "القرآن",
+   "info": "La première sourate du Coran s'appelle Al-Fâtiha."
+  },
+  {
+   "q": "Tu donnes la moitié de ton goûter à un ami. Quelle belle valeur montres-tu ?",
+   "choices": [
+    "Le partage",
+    "La colère",
+    "La paresse"
+   ],
+   "info": "Partager fait plaisir aux autres… et à soi aussi !"
+  }
+ ],
+ "islamPairs": [
+  {
+   "left": "Bismillah",
+   "leftAr": "بسم الله",
+   "right": "🍽️ avant de manger"
+  },
+  {
+   "left": "Al-hamdu lillah",
+   "leftAr": "الحمد لله",
+   "right": "💛 pour dire merci à Allah"
+  },
+  {
+   "left": "As-salâmu ʿalaykum",
+   "leftAr": "السلام عليكم",
+   "right": "👋 pour dire bonjour"
+  },
+  {
+   "left": "In shâ’ Allah",
+   "leftAr": "إن شاء الله",
+   "right": "🌅 pour parler de demain"
+  },
+  {
+   "left": "Ramadan",
+   "leftAr": "رمضان",
+   "right": "🌙 le mois du jeûne"
+  },
+  {
+   "left": "Le Coran",
+   "leftAr": "القرآن",
+   "right": "📖 le livre sacré"
+  }
+ ],
+ "compass": {
+  "ar": {
+   "right": {
+    "w": "يمين",
+    "tr": "yamîn"
+   },
+   "left": {
+    "w": "يسار",
+    "tr": "yasâr"
+   },
+   "up": {
+    "w": "فوق",
+    "tr": "fawq"
+   },
+   "down": {
+    "w": "تحت",
+    "tr": "taht"
+   }
+  },
+  "en": {
+   "right": {
+    "w": "right",
+    "tr": ""
+   },
+   "left": {
+    "w": "left",
+    "tr": ""
+   },
+   "up": {
+    "w": "up",
+    "tr": ""
+   },
+   "down": {
+    "w": "down",
+    "tr": ""
+   }
+  }
+ },
+ "maps": [
+  [
+   "#########",
+   "#S..#..*#",
+   "#.#.D.#.#",
+   "#.#.#.#A#",
+   "#*#.C.#.#",
+   "#..D#B.G#",
+   "#########"
+  ],
+  [
+   "#########",
+   "#S#*..D.#",
+   "#.#.###.#",
+   "#.A.#G..#",
+   "#.#.#B#.#",
+   "#D..C.*.#",
+   "#########"
+  ],
+  [
+   "#########",
+   "#*..A..D#",
+   "#.##.##.#",
+   "#S#*.#G.#",
+   "#.##C##B#",
+   "#..D...*#",
+   "#########"
+  ],
+  [
+   "#########",
+   "#S.D..#*#",
+   "##.##.#.#",
+   "#*.A#.B.#",
+   "#.###D#.#",
+   "#...C.#G#",
+   "#########"
+  ],
+  [
+   "#########",
+   "#..*#...#",
+   "#.#.#.#.#",
+   "#S#A..#D#",
+   "#.#.#C#.#",
+   "#D..#*BG#",
+   "#########"
+  ]
+ ],
+ "englishColours": [
+  {
+   "en": "red",
+   "fr": "rouge",
+   "emoji": "🔴"
+  },
+  {
+   "en": "blue",
+   "fr": "bleu",
+   "emoji": "🔵"
+  },
+  {
+   "en": "green",
+   "fr": "vert",
+   "emoji": "🟢"
+  },
+  {
+   "en": "yellow",
+   "fr": "jaune",
+   "emoji": "🟡"
+  },
+  {
+   "en": "orange",
+   "fr": "orange",
+   "emoji": "🟠"
+  },
+  {
+   "en": "purple",
+   "fr": "violet",
+   "emoji": "🟣"
+  },
+  {
+   "en": "black",
+   "fr": "noir",
+   "emoji": "⚫"
+  },
+  {
+   "en": "brown",
+   "fr": "marron",
+   "emoji": "🟤"
+  }
+ ],
+ "englishNumbers": [
+  {
+   "en": "one",
+   "fr": "un",
+   "emoji": "1"
+  },
+  {
+   "en": "two",
+   "fr": "deux",
+   "emoji": "2"
+  },
+  {
+   "en": "three",
+   "fr": "trois",
+   "emoji": "3"
+  },
+  {
+   "en": "four",
+   "fr": "quatre",
+   "emoji": "4"
+  },
+  {
+   "en": "five",
+   "fr": "cinq",
+   "emoji": "5"
+  },
+  {
+   "en": "six",
+   "fr": "six",
+   "emoji": "6"
+  },
+  {
+   "en": "seven",
+   "fr": "sept",
+   "emoji": "7"
+  },
+  {
+   "en": "eight",
+   "fr": "huit",
+   "emoji": "8"
+  },
+  {
+   "en": "nine",
+   "fr": "neuf",
+   "emoji": "9"
+  },
+  {
+   "en": "ten",
+   "fr": "dix",
+   "emoji": "10"
+  }
+ ],
+ "englishFood": [
+  {
+   "en": "apple",
+   "fr": "pomme",
+   "emoji": "🍎"
+  },
+  {
+   "en": "banana",
+   "fr": "banane",
+   "emoji": "🍌"
+  },
+  {
+   "en": "bread",
+   "fr": "pain",
+   "emoji": "🍞"
+  },
+  {
+   "en": "milk",
+   "fr": "lait",
+   "emoji": "🥛"
+  },
+  {
+   "en": "water",
+   "fr": "eau",
+   "emoji": "💧"
+  },
+  {
+   "en": "egg",
+   "fr": "œuf",
+   "emoji": "🥚"
+  },
+  {
+   "en": "cheese",
+   "fr": "fromage",
+   "emoji": "🧀"
+  },
+  {
+   "en": "rice",
+   "fr": "riz",
+   "emoji": "🍚"
+  }
+ ],
+ "englishPhrases": [
+  {
+   "en": "Hello!",
+   "fr": "Bonjour !",
+   "emoji": "👋"
+  },
+  {
+   "en": "Goodbye!",
+   "fr": "Au revoir !",
+   "emoji": "🚪"
+  },
+  {
+   "en": "Thank you!",
+   "fr": "Merci !",
+   "emoji": "🙏"
+  },
+  {
+   "en": "Please.",
+   "fr": "S'il te plaît.",
+   "emoji": "🥺"
+  },
+  {
+   "en": "How are you?",
+   "fr": "Comment vas-tu ?",
+   "emoji": "🤔"
+  },
+  {
+   "en": "I am happy.",
+   "fr": "Je suis content.",
+   "emoji": "😀"
+  },
+  {
+   "en": "Good night!",
+   "fr": "Bonne nuit !",
+   "emoji": "🌙"
+  },
+  {
+   "en": "I love you.",
+   "fr": "Je t'aime.",
+   "emoji": "❤️"
+  }
+ ],
+ "pillarsCards": [
+  {
+   "big": "🤍",
+   "title": "Ash-Shahâda",
+   "ar": "الشهادة",
+   "fr": "1er pilier : l'attestation de foi. On dit qu'il n'y a qu'un seul Dieu, Allah, et que Muhammad ﷺ est Son messager."
+  },
+  {
+   "big": "🕌",
+   "title": "As-Salât",
+   "ar": "الصلاة",
+   "fr": "2e pilier : la prière. On prie 5 fois par jour."
+  },
+  {
+   "big": "🤲",
+   "title": "Az-Zakât",
+   "ar": "الزكاة",
+   "fr": "3e pilier : l'aumône. On donne une part de son argent aux pauvres."
+  },
+  {
+   "big": "🌙",
+   "title": "As-Sawm",
+   "ar": "الصوم",
+   "fr": "4e pilier : le jeûne du mois de Ramadan."
+  },
+  {
+   "big": "🕋",
+   "title": "Al-Hajj",
+   "ar": "الحج",
+   "fr": "5e pilier : le pèlerinage à La Mecque, pour ceux qui le peuvent."
+  }
+ ],
+ "pillarsPairs": [
+  {
+   "left": "Ash-Shahâda",
+   "leftAr": "الشهادة",
+   "right": "🤍 l'attestation de foi"
+  },
+  {
+   "left": "As-Salât",
+   "leftAr": "الصلاة",
+   "right": "🕌 la prière"
+  },
+  {
+   "left": "Az-Zakât",
+   "leftAr": "الزكاة",
+   "right": "🤲 l'aumône"
+  },
+  {
+   "left": "As-Sawm",
+   "leftAr": "الصوم",
+   "right": "🌙 le jeûne"
+  },
+  {
+   "left": "Al-Hajj",
+   "leftAr": "الحج",
+   "right": "🕋 le pèlerinage"
+  }
+ ],
+ "pillarsQuestions": [
+  {
+   "q": "Quel est le premier pilier de l'islam ?",
+   "choices": [
+    "L'attestation de foi",
+    "La prière",
+    "Le jeûne"
+   ],
+   "ar": "الشهادة",
+   "info": "En arabe : Ash-Shahâda."
+  },
+  {
+   "q": "Comment s'appelle la prière en arabe ?",
+   "choices": [
+    "As-Salât",
+    "Az-Zakât",
+    "Al-Hajj"
+   ],
+   "ar": "الصلاة",
+   "info": "La prière est le 2e pilier."
+  },
+  {
+   "q": "Que veut dire « Az-Zakât » ?",
+   "choices": [
+    "Donner aux pauvres",
+    "Partir en voyage",
+    "Se coucher tôt"
+   ],
+   "ar": "الزكاة",
+   "info": "On donne une part de son argent à ceux qui en ont besoin."
+  },
+  {
+   "q": "Comment s'appelle le jeûne en arabe ?",
+   "choices": [
+    "As-Sawm",
+    "As-Salât",
+    "Ash-Shahâda"
+   ],
+   "ar": "الصوم",
+   "info": "On jeûne pendant le mois de Ramadan."
+  },
+  {
+   "q": "Où vont les musulmans pour le pèlerinage ?",
+   "choices": [
+    "À La Mecque",
+    "À la plage",
+    "À la montagne"
+   ],
+   "ar": "الحج",
+   "info": "Le pèlerinage s'appelle Al-Hajj."
+  },
+  {
+   "q": "Quelle est la première prière de la journée ?",
+   "choices": [
+    "Fajr",
+    "Maghrib",
+    "ʿIshâ’"
+   ],
+   "info": "Fajr se prie à l'aube, avant le lever du soleil."
+  },
+  {
+   "q": "Quelle prière fait-on au coucher du soleil ?",
+   "choices": [
+    "Maghrib",
+    "Fajr",
+    "Dhouhr"
+   ],
+   "info": "Maghrib veut dire « le couchant »."
+  },
+  {
+   "q": "Quelle est la dernière prière de la journée ?",
+   "choices": [
+    "ʿIshâ’",
+    "ʿAsr",
+    "Fajr"
+   ],
+   "info": "ʿIshâ’ se prie la nuit."
+  },
+  {
+   "q": "Que fait-on avant la prière pour être propre ?",
+   "choices": [
+    "Les ablutions",
+    "Du sport",
+    "La sieste"
+   ],
+   "info": "Les ablutions s'appellent « al-woudou’ »."
+  },
+  {
+   "q": "Vers quoi se tourne-t-on pour prier ?",
+   "choices": [
+    "Vers la Kaaba",
+    "Vers la mer",
+    "Vers la lune"
+   ],
+   "info": "La Kaaba se trouve à La Mecque. Cette direction s'appelle la qibla."
+  }
+ ],
+ "surahs": [
+  {
+   "id": 1,
+   "name": "Al-Fâtiha",
+   "nameAr": "الفاتحة",
+   "meaning": "L'Ouverture",
+   "verses": [
+    {
+     "n": 1,
+     "ar": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+     "tr": "Bismillâhi r-Rahmâni r-Rahîm",
+     "fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."
+    },
+    {
+     "n": 2,
+     "ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+     "tr": "Al-hamdu lillâhi Rabbi l-ʿâlamîn",
+     "fr": "Louange à Allah, le Seigneur des mondes."
+    },
+    {
+     "n": 3,
+     "ar": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+     "tr": "Ar-Rahmâni r-Rahîm",
+     "fr": "Le Tout Miséricordieux, le Très Miséricordieux."
+    },
+    {
+     "n": 4,
+     "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+     "tr": "Mâliki yawmi d-dîn",
+     "fr": "Le Maître du Jour du Jugement."
+    },
+    {
+     "n": 5,
+     "ar": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+     "tr": "Iyyâka naʿbudu wa iyyâka nastaʿîn",
+     "fr": "C'est Toi seul que nous adorons, et c'est à Toi seul que nous demandons de l'aide."
+    },
+    {
+     "n": 6,
+     "ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+     "tr": "Ihdinâ s-sirâta l-mustaqîm",
+     "fr": "Guide-nous sur le droit chemin."
+    },
+    {
+     "n": 7,
+     "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+     "tr": "Sirâta lladhîna anʿamta ʿalayhim, ghayri l-maghdûbi ʿalayhim wa lâ d-dâllîn",
+     "fr": "Le chemin de ceux que Tu as comblés de bienfaits, pas de ceux qui ont mérité Ta colère, ni de ceux qui se sont égarés."
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "name": "Al-Ikhlâs",
+   "nameAr": "الإخلاص",
+   "meaning": "La Foi pure",
+   "verses": [
+    {
+     "n": 1,
+     "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+     "tr": "Qul huwa llâhu ahad",
+     "fr": "Dis : Il est Allah, l'Unique."
+    },
+    {
+     "n": 2,
+     "ar": "ٱللَّهُ ٱلصَّمَدُ",
+     "tr": "Allâhu s-samad",
+     "fr": "Allah, Celui dont tout le monde a besoin."
+    },
+    {
+     "n": 3,
+     "ar": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+     "tr": "Lam yalid wa lam yûlad",
+     "fr": "Il n'a pas eu d'enfant et Il n'est né de personne."
+    },
+    {
+     "n": 4,
+     "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+     "tr": "Wa lam yakun lahu kufuwan ahad",
+     "fr": "Et personne n'est égal à Lui."
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Al-Kawthar",
+   "nameAr": "الكوثر",
+   "meaning": "L'Abondance",
+   "verses": [
+    {
+     "n": 1,
+     "ar": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+     "tr": "Innâ aʿtaynâka l-kawthar",
+     "fr": "Nous t'avons donné l'Abondance."
+    },
+    {
+     "n": 2,
+     "ar": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+     "tr": "Fa-salli li-Rabbika wa-nhar",
+     "fr": "Alors prie pour ton Seigneur et offre un sacrifice."
+    },
+    {
+     "n": 3,
+     "ar": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+     "tr": "Inna shâni’aka huwa l-abtar",
+     "fr": "Celui qui te déteste, c'est lui qui sera privé de tout bien."
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "name": "Al-Falaq",
+   "nameAr": "الفلق",
+   "meaning": "L'Aube",
+   "verses": [
+    {
+     "n": 1,
+     "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+     "tr": "Qul aʿûdhu bi-Rabbi l-falaq",
+     "fr": "Dis : je cherche protection auprès du Seigneur de l'aube."
+    },
+    {
+     "n": 2,
+     "ar": "مِن شَرِّ مَا خَلَقَ",
+     "tr": "Min sharri mâ khalaq",
+     "fr": "Contre le mal de ce qu'Il a créé."
+    },
+    {
+     "n": 3,
+     "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+     "tr": "Wa min sharri ghâsiqin idhâ waqab",
+     "fr": "Contre le mal de la nuit quand elle devient très noire."
+    },
+    {
+     "n": 4,
+     "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ",
+     "tr": "Wa min sharri n-naffâthâti fi l-ʿuqad",
+     "fr": "Contre le mal de celles qui soufflent sur les nœuds."
+    },
+    {
+     "n": 5,
+     "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+     "tr": "Wa min sharri hâsidin idhâ hasad",
+     "fr": "Et contre le mal du jaloux quand il jalouse."
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "name": "An-Nâs",
+   "nameAr": "الناس",
+   "meaning": "Les Gens",
+   "verses": [
+    {
+     "n": 1,
+     "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+     "tr": "Qul aʿûdhu bi-Rabbi n-nâs",
+     "fr": "Dis : je cherche protection auprès du Seigneur des gens."
+    },
+    {
+     "n": 2,
+     "ar": "مَلِكِ ٱلنَّاسِ",
+     "tr": "Maliki n-nâs",
+     "fr": "Le Roi des gens."
+    },
+    {
+     "n": 3,
+     "ar": "إِلَٰهِ ٱلنَّاسِ",
+     "tr": "Ilâhi n-nâs",
+     "fr": "Le Dieu des gens."
+    },
+    {
+     "n": 4,
+     "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+     "tr": "Min sharri l-waswâsi l-khannâs",
+     "fr": "Contre le mal du mauvais conseiller qui se cache."
+    },
+    {
+     "n": 5,
+     "ar": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+     "tr": "Alladhî yuwaswisu fî sudûri n-nâs",
+     "fr": "Celui qui chuchote dans le cœur des gens."
+    },
+    {
+     "n": 6,
+     "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+     "tr": "Mina l-jinnati wa n-nâs",
+     "fr": "Qu'il soit parmi les djinns ou parmi les gens."
+    }
+   ]
+  }
+ ]
+}

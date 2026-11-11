@@ -1,0 +1,6 @@
+Récitation des versets (facultatif)
+Déposez ici un fichier mp3 par verset, nommé SSSVVV.mp3 :
+SSS = numéro de la sourate sur 3 chiffres, VVV = numéro du verset sur 3 chiffres.
+Exemples : 001001.mp3 (Al-Fâtiha, verset 1), 112004.mp3 (Al-Ikhlâs, verset 4).
+Sourates utilisées : 001, 108, 112, 113, 114.
+Si un fichier manque, le jeu utilise la voix de synthèse (réglable dans l'espace parent).
