@@ -15,6 +15,7 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 - `npm install` puis `npm run dev` : développement sur http://localhost:5173
 - `npm run build` : crée `dist/` (à déposer sur Netlify ou GitHub Pages)
 - Après chaque changement, `npm run build` doit passer sans erreur.
+- `npm test` : tests unitaires (Vitest) puis parcours dans le navigateur (Playwright). Doit passer aussi. Sans Chromium de Playwright : `PW_CHANNEL=chrome npm run test:e2e`. Tous les niveaux : `E2E_ALL=1`. Voir README, section « Tests ».
 
 ## Règles absolues
 
