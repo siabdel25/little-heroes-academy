@@ -38,17 +38,7 @@ export const sfx = {
 }
 
 // ---------- Voix ----------
-// 1) voix de la page Claude si elle est proposée, 2) sinon Web Speech API du navigateur.
-let claudeTts = null
-function initClaudeTts() {
-  try {
-    const p = window.claude && window.claude.use && window.claude.use('tts')
-    if (p && p.then) p.then(t => { if (t) claudeTts = t }).catch(() => {})
-  } catch (e) { /* pas de voix Claude ici */ }
-}
-initClaudeTts()
-window.addEventListener('load', initClaudeTts)
-
+// Voix de synthèse du navigateur (Web Speech API). Sans voix sur l'appareil, le texte reste affiché.
 const LOCALES = { fr: 'fr-FR', ar: 'ar-SA', en: 'en-GB' }
 
 function webSpeech(lines) {
@@ -69,15 +59,6 @@ function webSpeech(lines) {
 }
 
 async function tts(lines) {
-  if (claudeTts) {
-    try {
-      await claudeTts.speak(lines.map(l => ({ text: l.text, language: l.lang, rate: l.quran ? 0.75 : l.lang === 'fr' ? 1 : 0.85 })))
-      return
-    } catch (e) {
-      if (e && e.code === 'not_granted') claudeTts = null
-      else return
-    }
-  }
   try { await webSpeech(lines) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
 }
 
@@ -102,7 +83,6 @@ export function stopSpeaking() {
   token++
   try { current && current.pause() } catch (e) { /* ignore */ }
   current = null
-  try { claudeTts && claudeTts.stop() } catch (e) { /* ignore */ }
   try { window.speechSynthesis && window.speechSynthesis.cancel() } catch (e) { /* ignore */ }
 }
 

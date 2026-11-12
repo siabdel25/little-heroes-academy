@@ -43,7 +43,6 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 - `scripts/add-content.mjs` a servi **une seule fois** à injecter du contenu et le texte des sourates. **Ne pas le relancer** : il écraserait les modifications faites à la main dans `englishColours`, `englishFood`, `englishNumbers`, `englishPhrases`, `pillars*` et `surahs`. Pour ajouter une sourate, écrire un script séparé et nouveau.
 - Le texte arabe affiché garde les signes de récitation (police Amiri Quran). Pour la voix de synthèse, `forVoice()` dans `levels.js` les retire.
 - Les chaînes arabes avec voyelles (`vow`) et sans voyelles (`ar`) sont deux champs distincts dans `letters[].word`. Le jeu de reconstruction (`WordBuilder.vue`) travaille sur `ar` lettre par lettre.
-- `src/audio.js` contient du code `window.claude…` : il ne sert que dans la version de démonstration hébergée par Claude. Il est inoffensif ailleurs, mais peut être supprimé (voir TODO).
 - Vérifier chaque niveau à la main ne suffit pas : lancer l'outil de génération de niveaux (voir TODO, tâche « tests ») ou rejouer le niveau entier.
 
 ## Méthode de travail
