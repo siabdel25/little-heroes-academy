@@ -7,7 +7,9 @@ export { expect }
 const LOCAL = new Set(['127.0.0.1', 'localhost'])
 
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page, baseURL }, use) => {
+    // Le site testé compte comme « chez soi » (conteneur, site en ligne) ; tout autre site reste interdit.
+    const chezSoi = new Set([...LOCAL, new URL(baseURL).hostname])
     const erreurs = []
     const externes = []
 
@@ -18,7 +20,7 @@ export const test = base.extend({
     })
     page.on('request', r => {
       const u = new URL(r.url())
-      if (/^https?:$/.test(u.protocol) && !LOCAL.has(u.hostname)) externes.push(r.url())
+      if (/^https?:$/.test(u.protocol) && !chezSoi.has(u.hostname)) externes.push(r.url())
     })
 
     await use(page)

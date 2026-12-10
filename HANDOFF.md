@@ -7,7 +7,7 @@ Les règles du projet sont dans `CLAUDE.md`, les tâches dans `docs/TODO.md`.
 
 - **Version 0.4** : 3 mondes (arabe, anglais, islam), 19 niveaux, installable sur tablette et jouable sans réseau (PWA).
 - **Code** : https://github.com/siabdel25/little-heroes-academy (public), branche `main`.
-- **En ligne** : https://heroes.dimatlas.com — voir « Mise en ligne » ci-dessous pour ce qui reste à faire.
+- **En ligne** : https://heroes.dimatlas.com (https Let's Encrypt, renouvelé automatiquement).
 - **Tests** : `npm test` (143 tests unitaires + parcours Playwright), `E2E_ALL=1` pour les 19 niveaux,
   `PW_CHANNEL=chrome npm run test:docker` pour l'image Docker complète. Tout passe sur `main`.
 
@@ -41,13 +41,14 @@ cd /opt/little-heroes && git pull && docker compose -f docker-compose.prod.yml u
 docker image prune -f      # de temps en temps
 ```
 
-**Reste à faire** (voir `docs/TODO.md`) :
+**Vérifier le site en ligne** depuis un ordinateur (parcours réels + hors-ligne) :
 
-1. 👤 Créer l'enregistrement DNS **A `heroes`** dans la zone `dimatlas.com` (hPanel → Domaines → DNS),
-   vers la même IP que `dimatlas.com`.
-2. Sur le VPS : `certbot --nginx -d heroes.dimatlas.com` (https et redirection http → https).
-3. 👤 Sur la tablette : ouvrir https://heroes.dimatlas.com, « Ajouter à l'écran d'accueil », jouer en mode avion,
-   **écouter le son et les voix** (non vérifiable automatiquement).
+```bash
+PLAYWRIGHT_TEST_BASE_URL=https://heroes.dimatlas.com PW_CHANNEL=chrome npx playwright test e2e/parcours.spec.js e2e/pwa.spec.js
+```
+
+**Reste à faire** : 👤 sur la tablette, ouvrir https://heroes.dimatlas.com, « Ajouter à l'écran d'accueil »,
+jouer en mode avion et **écouter le son et les voix** (non vérifiable automatiquement).
 
 ## Décisions en attente du propriétaire
 
