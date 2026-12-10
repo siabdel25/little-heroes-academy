@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       // `autoUpdate` : une nouvelle version se met en place au prochain lancement du jeu.
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'audio/LISEZ-MOI.txt'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Little Heroes Academy',
         short_name: 'Little Heroes',
@@ -35,11 +35,21 @@ export default defineConfig({
       },
       workbox: {
         // Tout le jeu (code, polices embarquées, icônes) est gardé sur l'appareil dès la première
-        // visite. Les récitations mp3 facultatives (public/audio/*.mp3) profitent d'un second cache
-        // (`mp3-...`) qui grossit au fil des versets écoutés.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2,mp3}'],
-        // Le fichier d'explication des mp3 n'a pas besoin d'être hors-ligne.
-        globIgnores: ['**/LISEZ-MOI.txt'],
+        // visite. Les récitations mp3 facultatives (public/audio/*.mp3) ne sont PAS téléchargées
+        // d'avance : chacune entre dans un second cache (`mp3-recitations`) la première fois
+        // qu'elle est écoutée, puis rejoue sans réseau.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2}'],
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.endsWith('.mp3'),
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'mp3-recitations',
+            // Le lecteur audio demande souvent un morceau du fichier (requête « Range »).
+            rangeRequests: true,
+            cacheableResponse: { statuses: [200] },
+            expiration: { maxEntries: 300 },
+          },
+        }],
         cleanupOutdatedCaches: true,
       },
     }),
