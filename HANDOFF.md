@@ -54,8 +54,8 @@ jouer en mode avion et **écouter le son et les voix** (non vérifiable automati
 
 - **Contenu religieux à relire par un adulte** : sens des beaux mots, piliers, noms des prières,
   phrases sur les sourates (tâche 👤 dans `docs/TODO.md`).
-- **Niveau 1 d'islam** : seulement 5 questions ; les portes et l'ami reposent donc des questions du quiz.
-  Il en faudrait au moins 7 de plus, écrites ou validées par un adulte. Ne pas en inventer.
+- **Niveau 1 d'islam** : 7 questions ajoutées et validées par le propriétaire (12 au total) ; chaque épreuve
+  a désormais ses propres questions. Toute nouvelle question religieuse doit être validée de la même façon.
 - **Essai sur une vraie tablette** : son, voix arabe, taille des boutons, portrait et paysage.
 
 ## Pièges à connaître
