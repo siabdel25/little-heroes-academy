@@ -3,7 +3,8 @@
 import { reactive, watch } from 'vue'
 
 const KEY = 'little-heroes-academy-v1'
-const defaults = () => ({ points: 0, stars: {}, voice: true, verseVoice: true, sound: true, unlockAll: false })
+// `installLater` : le bandeau « Installer l'application » a été écarté (« Plus tard »).
+const defaults = () => ({ points: 0, stars: {}, voice: true, verseVoice: true, sound: true, unlockAll: false, installLater: false })
 
 function load() {
   try {

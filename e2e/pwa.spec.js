@@ -102,3 +102,37 @@ test('sans réseau après la première visite : le jeu entier se relance', async
   await expect(choix.first()).toBeVisible()
   await context.setOffline(false)
 })
+
+test('bandeau « Installer » : marche à suivre iPhone et Android, « Plus tard » est retenu', async ({ page }) => {
+  await page.goto('./')
+  const bandeau = page.locator('.install.banner')
+  await expect(bandeau).toBeVisible()
+  await bandeau.getByRole('button', { name: /Comment faire/ }).click()
+  await expect(bandeau.getByRole('heading', { name: /iPhone et iPad/ })).toBeVisible()
+  await expect(bandeau.getByRole('heading', { name: /Android/ })).toBeVisible()
+  await expect(bandeau.getByText(/Sur l'écran d'accueil/)).toBeVisible()
+  // L'icône telle qu'elle apparaîtra sur l'écran d'accueil, pour les deux systèmes.
+  for (const nom of [/sur iPhone/, /sur Android/]) {
+    const img = bandeau.getByRole('img', { name: nom })
+    await expect(img).toBeVisible()
+    expect(await img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
+  }
+  await bandeau.getByRole('button', { name: 'Plus tard' }).click()
+  await expect(bandeau).toHaveCount(0)
+  await page.reload()
+  await expect(page.locator('.install.banner')).toHaveCount(0)
+  // La marche à suivre reste dans l'espace parent.
+  await page.getByRole('button', { name: /Espace parent/ }).click()
+  const [a, b] = (await page.locator('label[for="pcode"]').innerText()).match(/\d+/g).map(Number)
+  await page.locator('#pcode').fill(String(a * b))
+  await page.getByRole('button', { name: 'Entrer' }).click()
+  await expect(page.locator('.install.parent').getByRole('heading', { name: /iPhone et iPad/ })).toBeVisible()
+})
+
+test('bandeau marocain avec emblème, pied de page avec les auteurs', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByRole('img', { name: /deux lionceaux/ })).toBeVisible()
+  await expect(page.locator('.site-footer')).toContainText('Auteur : NACIME & LILA')
+  // Pas de lien dans le pied de page : l'enfant ne quitte pas le jeu.
+  await expect(page.locator('.site-footer a')).toHaveCount(0)
+})

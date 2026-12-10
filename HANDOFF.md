@@ -22,6 +22,16 @@ Les règles du projet sont dans `CLAUDE.md`, les tâches dans `docs/TODO.md`.
 
 Le détail est dans `docs/TODO.md`, section « Revue du code et version Docker ».
 
+## Habillage et installation (branche `design-marocain`)
+
+- Bandeau du haut rouge → vert (motif de zellige, liseré or) et **emblème original** aux deux lionceaux
+  (`src/components/Emblem.vue`). Ce n'est pas le blason royal : emblème d'État protégé, dont la devise
+  est un verset du Coran (jamais retapé à la main dans ce projet).
+- Pied de page : « © 2026 DimAtlas Digital Solutions · dimatlas.com », « Auteur : NACIME & LILA », sans lien cliquable.
+- Bandeau « Installer Little Heroes » à l'accueil, et fiche complète dans l'espace parent : iPhone/iPad
+  (Safari, Partager → Sur l'écran d'accueil) et Android (Chrome, Installer), avec l'icône telle qu'elle
+  apparaît sur l'écran d'accueil (`src/components/InstallHelp.vue`, `src/install.js`).
+
 ## Mise en ligne (VPS de dimatlas.com)
 
 Le VPS héberge aussi d'autres sites (`dimatlas.com`, `salawat`, `portail`, `docker`) : ne pas les toucher.

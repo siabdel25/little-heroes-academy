@@ -83,6 +83,9 @@ cd /opt/little-heroes && git pull && docker compose -f docker-compose.prod.yml u
 
 ## Installer sur la tablette (PWA)
 
+Le jeu l'explique lui-même : bandeau « Installer Little Heroes » sur l'accueil (bouton « Installer »
+sur Android, marche à suivre sur iPhone et iPad), et fiche complète dans l'espace parent.
+
 1. Ouvrir le jeu **en https** dans le navigateur de la tablette (adresse du VPS, ou `http://localhost` en local : une page en simple http ne peut pas s'installer).
 2. Menu du navigateur → **« Ajouter à l'écran d'accueil »** (Android/Chrome) ou **Partager → Sur l'écran d'accueil** (iPhone/iPad).
 3. Le jeu s'ouvre en plein écran, avec l'icône de Nour. Après la première visite, il se lance **sans réseau**.
