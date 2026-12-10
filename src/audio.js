@@ -45,19 +45,30 @@ function webSpeech(lines) {
   return new Promise(resolve => {
     const s = window.speechSynthesis
     if (!s) return resolve()
-    const voices = s.getVoices()
-    lines.forEach((l, i) => {
-      const u = new SpeechSynthesisUtterance(l.text)
-      u.lang = LOCALES[l.lang] || 'fr-FR'
-      const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.lang))
-      if (v) u.voice = v
-      u.rate = l.quran ? 0.7 : l.lang === 'fr' ? 0.95 : 0.8
-      if (i === lines.length - 1) { u.onend = resolve; u.onerror = resolve }
-      s.speak(u)
-    })
+    // Certains navigateurs (Chrome sur Android) chargent les voix progressivement :
+    // on attend un court instant si la liste est vide, sans bloquer le jeu.
+    let voices = s.getVoices()
+    const start = () => {
+      voices = s.getVoices()
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.text)
+        u.lang = LOCALES[l.lang] || 'fr-FR'
+        const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.lang))
+        if (v) u.voice = v
+        u.rate = l.quran ? 0.7 : l.lang === 'fr' ? 0.95 : 0.8
+        if (i === lines.length - 1) { u.onend = resolve; u.onerror = resolve }
+        s.speak(u)
+      })
+    }
+    if (voices.length || !s.addEventListener) return start()
+    let done = false
+    const go = () => { if (!done) { done = true; start() } }
+    s.addEventListener('voiceschanged', go, { once: true })
+    setTimeout(go, 800)
   })
 }
 
+// Résout toujours (jamais de rejet) : une voix absente ne doit pas bloquer le jeu.
 async function tts(lines) {
   try { await webSpeech(lines) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
 }
@@ -96,17 +107,27 @@ export async function speak(lines) {
   if (!Array.isArray(lines)) lines = [lines]
   lines = lines.filter(l => l && l.text)
   if (!save.voice || !lines.length) return
+  // Chaque nouvelle demande remplace la précédente : la consigne de la question précédente
+  // ne doit jamais être lue après la révélation de la bonne réponse.
   stopSpeaking()
   const my = token
   let batch = []
-  const flush = async () => { if (batch.length) { const b = batch; batch = []; await tts(b) } }
+  const cdn = () => my === token
+  // `flush` s'interrompt dès qu'une autre voix est demandée (réponse, bouton, changement d'écran).
+  const flush = async () => {
+    if (!batch.length || !cdn()) return
+    const b = batch
+    batch = []
+    await tts(b)
+  }
   for (const l of lines) {
+    if (!cdn()) return
     if (!l.file) { batch.push(l); continue }
     await flush()
-    if (my !== token) return
+    if (!cdn()) return
     const played = await playFile(l.file)
-    if (my !== token) return
+    if (!cdn()) return
     if (!played && (!l.quran || save.verseVoice)) batch.push(l)
   }
-  if (my === token) await flush()
+  await flush()
 }

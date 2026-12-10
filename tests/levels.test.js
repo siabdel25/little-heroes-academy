@@ -1,6 +1,6 @@
 // Génère 300 fois chaque niveau de chaque monde et vérifie que les épreuves sont jouables :
-// 5 questions de quiz, 5 paires, 3 portes, 4 questions d'ami (ou 4 mots à reconstruire),
-// 3 choix par question, aucun doublon, bonne réponse valide.
+// 5 questions de quiz, 5 paires, 3 portes, 4 ou 5 questions d'ami (ou 4 mots à reconstruire),
+// 3 choix par question, aucun doublon, bonne réponse valide, aucune question répétée dans un niveau.
 import { describe, it, expect } from 'vitest'
 import content from '../src/content.json'
 import { worlds } from '../src/levels.js'
@@ -75,16 +75,29 @@ function levelProblems(d, where) {
   if (!Array.isArray(d.gates) || d.gates.length !== 3) out.push(`${where} : ${d.gates && d.gates.length} portes au lieu de 3`)
   else d.gates.forEach((q, i) => out.push(...questionProblems(q, `${where} porte ${i + 1}`)))
 
-  if (d.builder) {
-    out.push(...builderProblems(d.builder, `${where} ami (mots)`))
-    if (d.boss) out.push(`${where} : à la fois « boss » et « builder »`)
-  } else if (!Array.isArray(d.boss) || d.boss.length !== 4) {
-    out.push(`${where} : ${d.boss && d.boss.length} questions d'ami au lieu de 4`)
-  } else {
-    d.boss.forEach((q, i) => out.push(...questionProblems(q, `${where} ami ${i + 1}`)))
+  // L'ami pose 4 ou 5 questions. Dans les niveaux de lecture, il n'y a pas de questions :
+  // l'enfant y reconstruit 4 mots (`builder`).
+  if (d.builder) out.push(...builderProblems(d.builder, `${where} ami (mots)`))
+  if (d.boss) {
+    if (d.builder) out.push(`${where} : à la fois « boss » et « builder »`)
+    else if (!Array.isArray(d.boss) || ![4, 5].includes(d.boss.length)) out.push(`${where} : ${d.boss.length} questions d'ami au lieu de 4 ou 5`)
+    else d.boss.forEach((q, i) => out.push(...questionProblems(q, `${where} ami ${i + 1}`)))
+  } else if (!d.builder) {
+    out.push(`${where} : pas d'épreuve d'ami (ni questions, ni mots)`)
   }
 
   if ('learn' in d && d.learn) out.push(...learnProblems(d.learn, `${where} J'apprends`))
+
+  // Aucune question ne revient dans une même épreuve : même consigne, même support (même verset).
+  // « Ce qui est posé » : le support de la question (verset, lettres, image). Pour une question sans
+  // support affiché (lettre cachée, « écoute ! »), c'est ce qui se dit — le vrai contenu de la question.
+  const pose = q => q.box || (q.big && q.big !== '👂' && q.big !== '🔎' ? { image: q.big } : { dit: (q.say || []).map(l => l.text) })
+  const cle = q => `${q.prompt} | ${JSON.stringify(pose(q))}`
+  for (const [nom, liste] of [['quiz', d.quiz], ['portes', d.gates]]) {
+    const vues = new Set()
+    const doubles = (liste || []).map(cle).filter(k => (vues.has(k) ? true : (vues.add(k), false)))
+    if (doubles.length) out.push(`${where} : question en double dans ${nom} ${JSON.stringify(doubles)}`)
+  }
   return out
 }
 
@@ -100,7 +113,8 @@ function islamAnswerProblems(d, where, source) {
     const same = [...q.choices.map(c => c.text)].sort().join('|') === [...src.choices].sort().join('|')
     if (!same) out.push(`${where} : « ${q.prompt} » : les choix affichés ne sont pas ceux de content.json`)
   }
-  for (const [name, list] of [['quiz', d.quiz], ['portes', d.gates], ['ami', d.boss]]) {
+  // Le quiz et les portes ne répètent jamais une question (l'ami peut réviser le même thème).
+  for (const [name, list] of [['quiz', d.quiz], ['portes', d.gates]]) {
     const prompts = list.map(q => q.prompt)
     if (new Set(prompts).size !== prompts.length) out.push(`${where} : la même question deux fois dans ${name}`)
   }

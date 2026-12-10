@@ -4,18 +4,22 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 
 ## Lis ces documents, dans cet ordre
 
-1. `CAHIER_DES_CHARGES.md` : ce que le jeu doit être (la référence)
-2. `ROADMAP.md` : les grandes étapes, dans l'ordre
-3. `TODO.md` : les tâches concrètes à faire maintenant
-4. `README.md` : fichiers, commandes, comment modifier le contenu
-5. `PROMPT_LANCEMENT.md` : le prompt de départ, avec la méthode de travail
+1. `docs/CAHIER_DES_CHARGES.md` : ce que le jeu doit être (la référence)
+2. `docs/ROADMAP.md` : les grandes étapes, dans l'ordre
+3. `docs/TODO.md` : les tâches concrètes à faire maintenant
+4. `README.md` (à la racine) : fichiers, commandes, comment modifier le contenu
+5. `docs/PROMPT_LANCEMENT.md` : le prompt de départ, avec la méthode de travail
+6. `docs/DEPLOIEMENT.md` : mise en ligne sur un VPS Hostinger (Debian 13) — Docker, nginx, https
 
 ## Commandes
 
 - `npm install` puis `npm run dev` : développement sur http://localhost:5173
-- `npm run build` : crée `dist/` (à déposer sur Netlify ou GitHub Pages)
+- `npm run build` : crée `dist/` (manifeste, service worker et icônes compris).
 - Après chaque changement, `npm run build` doit passer sans erreur.
 - `npm test` : tests unitaires (Vitest) puis parcours dans le navigateur (Playwright). Doit passer aussi. Sans Chromium de Playwright : `PW_CHANNEL=chrome npm run test:e2e`. Tous les niveaux : `E2E_ALL=1`. Voir README, section « Tests ».
+- `npm run serve` : sert `dist/` comme un vrai serveur (service worker et hors-ligne fonctionnent ; `npm run preview` ne les gère pas).
+- `npm run docker:build` puis `npm run docker:run` : jeu servi par Docker sur http://localhost:8080. `PW_CHANNEL=chrome npm run test:docker` construit l'image, joue les parcours dedans, vérifie le hors-ligne et les écrans de téléphone et de tablette.
+- En production (VPS) : `docker compose -f docker-compose.prod.yml up -d --build`, port 8080 lié à `127.0.0.1` seulement ; le nginx du VPS termine le https (`deploy/nginx-vps.conf`, Certbot). Toute nouvelle version se déploie par `git pull` + la même commande.
 
 ## Règles absolues
 
@@ -29,7 +33,8 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 ## Architecture (résumé)
 
 - `src/content.json` : tout le contenu pédagogique. Ajouter mots et questions ici, pas dans le code.
-- `src/levels.js` : transforme le contenu en mondes, niveaux et épreuves. Un niveau = `learn` (facultatif), `quiz` (5), `pairs` (5), `gates` (3), `boss` (4 questions) ou `builder` (4 mots, niveaux de lecture).
+- `src/levels.js` : transforme le contenu en mondes, niveaux et épreuves. Un niveau = `learn` (facultatif), `quiz` (5), `pairs` (5), `gates` (3), `boss` (4 ou 5 questions) ou `builder` (4 mots, niveaux de lecture). Dans l'islam, tout le contenu d'un niveau est tiré **sans répétition** (quiz 5, portes 3, ami 4 ou 5) ; les niveaux de lettres et de mots ont peu de contenu : les questions y sont différentes dans une même épreuve, l'ami peut réviser.
+- `src/components/QuizGame.vue` : quiz **et** « ami à aider » (même composant, `boss` au lieu de barre de progression).
 - `src/App.vue` : écrans, score, étoiles, déblocage, espace parent.
 - `src/components/` : Mascot, QuestionCard, QuizGame, MatchGame, MazeGame, LearnCards, WordBuilder.
 - `src/audio.js` : effets (Web Audio), voix (Web Speech API), récitations mp3 optionnelles `public/audio/SSSVVV.mp3`.
@@ -43,11 +48,14 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 - `scripts/add-content.mjs` a servi **une seule fois** à injecter du contenu et le texte des sourates. **Ne pas le relancer** : il écraserait les modifications faites à la main dans `englishColours`, `englishFood`, `englishNumbers`, `englishPhrases`, `pillars*` et `surahs`. Pour ajouter une sourate, écrire un script séparé et nouveau.
 - Le texte arabe affiché garde les signes de récitation (police Amiri Quran). Pour la voix de synthèse, `forVoice()` dans `levels.js` les retire.
 - Les chaînes arabes avec voyelles (`vow`) et sans voyelles (`ar`) sont deux champs distincts dans `letters[].word`. Le jeu de reconstruction (`WordBuilder.vue`) travaille sur `ar` lettre par lettre.
-- Vérifier chaque niveau à la main ne suffit pas : lancer l'outil de génération de niveaux (voir TODO, tâche « tests ») ou rejouer le niveau entier.
+- Vérifier chaque niveau à la main ne suffit pas : `npm run test:unit` génère 300 fois chaque niveau (aucune question en double dans une épreuve, bonne réponse valide) ou rejouer le niveau entier.
+- En shell, **`2>/dev/null` est dangereux** dans une commande : le reste de la ligne devient une redirection et les éditions qui suivent sont perdues en silence. Écrire `/dev/null` entre guillemets (`2>"/dev/null"`).
+- Un niveau d'islam ne pose 5 questions au quiz **que si** son contenu en compte au moins 13 (5 + 3 + 5). En dessous, l'ami repose des questions du thème (révision) et les tests l'acceptent.
+- Après changement de `index.html` ou de configuration Vite, `dist/` est neuf mais le service worker d'une tablette déjà installée se met à jour au prochain lancement suivant.
 
 ## Méthode de travail
 
-- Une tâche à la fois, tirée de `TODO.md`, dans l'ordre. Cocher la case quand c'est fini et ajouter ce qui a été découvert.
+- Une tâche à la fois, tirée de `docs/TODO.md`, dans l'ordre. Cocher la case quand c'est fini et ajouter ce qui a été découvert.
 - Un commit Git par tâche, message en français à l'impératif court (« Ajoute le niveau des voyelles courtes »).
 - Avant une grosse modification : `git switch -c nom-court`.
 - Toujours tester en jouant : le niveau modifié doit être terminable de bout en bout (quiz, association, carte, ami à aider).

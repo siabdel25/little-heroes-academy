@@ -16,11 +16,14 @@ Légende : 🔴 prioritaire · 🟡 important · 🟢 plus tard · 👤 demande 
 - [ ] 🔴 👤 **Essai sur une vraie tablette** (propriétaire) : son, voix arabe, taille des boutons, portrait/paysage. Corriger ce qui ressort. Ajouter les retours dans la section « Retours des essais » plus bas.
 - [x] 🟡 Nettoyer `src/audio.js` : retirer le code `window.claude…` (voix de la démo hébergée) et garder Web Speech API. *(Fait, branche `nettoie-audio` : plus aucune référence à `window.claude` dans `src/`. La voix passe uniquement par la Web Speech API ; le son reste à vérifier sur tablette.)*
 - [ ] 🟡 Détecter l'absence de voix arabe (`speechSynthesis.getVoices()`) et l'indiquer au parent dans l'espace parent (« Pas de voix arabe sur cet appareil »), sans jamais gêner l'enfant : le texte et la translittération restent affichés.
-- [ ] 🟡 Clavier et accessibilité : focus visible, `aria-label` sur tous les boutons-icônes, ordre de tabulation logique, test avec `prefers-reduced-motion`.
+- [ ] 🟡 Clavier et accessibilité : focus visible (fait : contour sur `.btn-toon`), `aria-label` sur tous les boutons-icônes (fait), ordre de tabulation logique, test avec `prefers-reduced-motion` (fait dans `game.css`, non testé automatiquement). Reste : écoute au lecteur d'écran et relecture des images décoratives (`aria-hidden`).
 - [ ] 🟡 Script de contrôle du contenu (`npm run check:content`) : champs obligatoires présents dans `content.json`, pas de doublon dans les `choices`, chaque verset a son texte arabe, sa translittération et son sens.
-- [ ] 🟡 **PWA hors-ligne** : manifeste + service worker (via `vite-plugin-pwa`), icône, « ajouter à l'écran d'accueil ». Vérifier que le jeu marche sans réseau après la première visite.
-- [ ] 🟡 Publier sur Netlify ou GitHub Pages (`base: './'` est déjà réglé dans `vite.config.js`). Ajouter la procédure au README.
+- [x] 🟡 **PWA hors-ligne** : manifeste + service worker (via `vite-plugin-pwa`), icône, « ajouter à l'écran d'accueil ». Vérifier que le jeu marche sans réseau après la première visite. *(Fait : `vite.config.js` (manifeste, précache de tout le jeu : 31 fichiers, 824 Kio), icône de Nour en SVG et PNG (`npm run icons`), `index.html` (thème, icône Apple). Testé dans un vrai Chrome : `e2e/pwa.spec.js` coupe le réseau après la première visite et relance une partie. Hors-ligne vérifié aussi sur l'image Docker.)*
+- [x] 🟡 Procédure de mise en ligne (VPS Hostinger, Debian 13) : `docs/DEPLOIEMENT.md` (pare-feu, Docker, `docker-compose.prod.yml`, nginx du VPS + Certbot, tablette, mises à jour, dépannage), `deploy/nginx-vps.conf`. *(Fait. Chaîne vérifiée en local : `docker compose -f docker-compose.prod.yml` sain avec le port lié à `127.0.0.1`, nginx portier en https qui transmet au conteneur, service worker installé et **jeu relancé sans réseau** derrière ce portier. Reste à faire par le propriétaire : lancer les commandes sur son VPS avec son domaine.)*
+- [ ] 🟡 Publication alternative sur Netlify ou GitHub Pages (`base: './'` déjà réglé ; procédure dans le README). Sans nom de domaine propre, c'est le plus rapide.
 - [ ] 🟢 Mettre en place Prettier + ESLint (config simple, sans tout reformater d'un coup).
+
+- [x] 🔴 **Version Dockerisée, responsive et PWA, testée.** `Dockerfile` (construction Node, puis nginx sans privilèges), `nginx.conf` + `nginx-securite.conf` (cache, en-têtes de sécurité, aucun appel extérieur), `docker-compose.yml`, `scripts/test-docker.mjs`. *(Fait. Vérifié : image « healthy » ; les 9 parcours joués **dans le conteneur** ; service worker du conteneur et relance hors réseau ; écrans 320, 360, 768 et 1024 px sans débordement ni bouton < 48 px. Corrections venues de la revue et de ces tests : nom d'étape affiché sur téléphone, score sur une ligne, bouton « Espace parent » agrandi, défilement latéral supprimé, file de voix jamais mélangée entre deux questions.)*
 
 ## B. Arabe plus fin (v0.5)
 
@@ -70,11 +73,29 @@ Niveaux joués de bout en bout : Anglais « Animals », Arabe « Alif → Hâ »
 
 À vérifier ou à corriger :
 
-- [ ] 🟡 « Les mots du cœur » (Islam, niveau 1) : pas d'étape « J'apprends » et le quiz commence par « Combien y a-t-il de piliers ? » (qui relève du niveau suivant). Voulu ou à rééquilibrer ?
+- [x] 🟡 « Les mots du cœur » (Islam, niveau 1) : pas d'étape « J'apprends » et le quiz commençait par « Combien y a-t-il de piliers ? ». *(Corrigé : les 5 questions des beaux mots passent d'abord ; la théorie (piliers, prières) va au niveau 2, avec la question du partage. Un niveau d'islam ne répète aucune question entre quiz et portes.)*
 - [ ] 🟢 Carte d'anglais : deux palmiers ont une teinte bleu foncé (ligne 3, colonnes 4 et 6 de la carte) au lieu du marron. Voulu ? À regarder dans `MazeGame.vue` et `maps`.
-- [ ] 🟢 Liste des niveaux : « ⭐⭐⭐ » s'affiche avant tout jeu. Vérifier que ce sont bien des étoiles grisées (0 étoile gagnée).
-- [ ] 🟢 Test automatique à prévoir (tâche A2) : sur la carte arabe, la dernière porte n'est atteignable qu'en contournant le trésor. Le test de parcours doit donc interdire la case `G` tant que les 3 portes ne sont pas ouvertes.
-- [ ] 🟢 Le navigateur de test s'est fermé deux fois pendant les essais (`Target closed`), sans erreur du jeu constatée. À surveiller lors des tests Playwright.
+- [x] 🟢 Liste des niveaux : « ⭐⭐⭐ » s'affiche avant tout jeu : ce sont bien des étoiles grisées (classe `.dim`), vérifié sur capture tablette.
+- [x] 🟢 Test automatique (tâche A2) : le joueur automatique interdit la case `G` tant que les 3 portes ne sont pas ouvertes (`prochainPas` dans `e2e/jeu.js`) et le test des cartes vérifie que les portes restent accessibles sans passer par le trésor.
+- [x] 🟢 Le navigateur de test s'est fermé deux fois pendant les essais (`Target closed`) : non reproduit depuis (plusieurs dizaines de parcours Playwright et Docker réussis).
 - [ ] 👤 Contenu religieux nouveau à relire par un adulte : définitions des mots du cœur (Al-hamdu lillah, In shâ’ Allah, Bismillah, As-salâmu ʿalaykum), les 5 piliers, les noms des 5 prières, et la phrase « La première sourate du Coran s'appelle Al-Fâtiha ». Le reste du monde Islam n'a pas été relu.
 
 Non vérifié (à faire avec la tâche « Essai sur une vraie tablette ») : son des effets, voix française / arabe / anglaise, taille des boutons au doigt, portrait et paysage.
+
+### Revue du code et version Docker (v0.4)
+
+Défauts trouvés à la revue et corrigés :
+
+- **Voix** : la consigne de la question précédente pouvait être lue *après* la révélation de la bonne réponse (la file de voix n'était pas vidée). Chaque nouvelle demande remplace maintenant la précédente.
+- **Voix absente au premier lancement** : sur Chrome, les voix peuvent arriver après le chargement de la page ; le jeu attend désormais un court instant (`voiceschanged`) sans se bloquer.
+- **Contenu du niveau 1 (islam)** : des questions sur les piliers y apparaissaient au lieu des beaux mots (voir retours).
+- **Quiz des lettres** : deux questions « Écoute bien ! » pouvaient tomber dans le même quiz avec peu de lettres ; le quiz des lettres ne montre plus que « Quelle est cette lettre ? ».
+- **Anglais** : les cartes d'une même épreuve pouvaient demander deux fois le même mot.
+- **Sourates** : « Quel verset vient juste après ? » pouvait revenir avec le même verset ; les questions sont construites en écartant les doublons.
+- **Responsive** : nom de l'étape invisible sur téléphone, score repoussé seul à la ligne sur 320 px, défilement latéral en tablette (champ de l'espace parent), bouton « Espace parent » de 39 px (loi des 48 px). Les quatre sont corrigés et couverts par des tests.
+- **Docker** : démarrage sans privilèges impossible tant que la configuration, les caches nginx et `/run` n'appartenaient pas à `nginx` ; en-têtes de sécurité perdus dans certaines pages (règle nginx des `add_header` répétés) ; corrigé et vérifié par requêtes.
+
+Ajouté : vérification d'une image Docker de bout en bout en une commande, tests PWA (manifeste, icônes, hors-ligne), captures d'écran dans `docs/`.
+
+À vérifier par un humain, sur tablette : que la page s'installe bien depuis le navigateur du modèle
+et que le son fonctionne après l'installation (le hors-ligne et les écrans sont testés, pas les haut-parleurs).
