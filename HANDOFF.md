@@ -57,8 +57,10 @@ docker image prune -f      # de temps en temps
 PLAYWRIGHT_TEST_BASE_URL=https://heroes.dimatlas.com PW_CHANNEL=chrome npx playwright test e2e/parcours.spec.js e2e/pwa.spec.js
 ```
 
-**Reste à faire** : 👤 sur la tablette, ouvrir https://heroes.dimatlas.com, « Ajouter à l'écran d'accueil »,
-jouer en mode avion et **écouter le son et les voix** (non vérifiable automatiquement).
+**Vérifié par le propriétaire (10 déc. 2026)** : le son et les voix marchent bien sur Samsung (Android).
+
+**Reste à faire** : 👤 sur iPhone/iPad, écouter le son et les voix ; sur Android et iPhone, vérifier que la marche
+à suivre d'installation correspond aux menus, puis jouer en mode avion.
 
 ## Décisions en attente du propriétaire
 
@@ -66,7 +68,7 @@ jouer en mode avion et **écouter le son et les voix** (non vérifiable automati
   phrases sur les sourates (tâche 👤 dans `docs/TODO.md`).
 - **Niveau 1 d'islam** : 7 questions ajoutées et validées par le propriétaire (12 au total) ; chaque épreuve
   a désormais ses propres questions. Toute nouvelle question religieuse doit être validée de la même façon.
-- **Essai sur une vraie tablette** : son, voix arabe, taille des boutons, portrait et paysage.
+- **Essai sur une vraie tablette** : son et voix OK sur Samsung ; restent iPhone/iPad, taille des boutons, portrait et paysage.
 
 ## Pièges à connaître
 
