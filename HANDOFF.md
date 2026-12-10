@@ -1,0 +1,65 @@
+# Passation — Little Heroes Academy
+
+État du projet au **10 décembre 2026**, pour reprendre le travail (humain ou Claude Code) sans tout relire.
+Les règles du projet sont dans `CLAUDE.md`, les tâches dans `docs/TODO.md`.
+
+## Où en est le jeu
+
+- **Version 0.4** : 3 mondes (arabe, anglais, islam), 19 niveaux, installable sur tablette et jouable sans réseau (PWA).
+- **Code** : https://github.com/siabdel25/little-heroes-academy (public), branche `main`.
+- **En ligne** : https://heroes.dimatlas.com — voir « Mise en ligne » ci-dessous pour ce qui reste à faire.
+- **Tests** : `npm test` (143 tests unitaires + parcours Playwright), `E2E_ALL=1` pour les 19 niveaux,
+  `PW_CHANNEL=chrome npm run test:docker` pour l'image Docker complète. Tout passe sur `main`.
+
+## Dernières modifications (deuxième revue du code)
+
+- Les 4 questions d'islam supprimées par erreur (piliers, prières, Ramadan, Coran) sont revenues au
+  **niveau 2 « Les 5 piliers »**, texte d'origine inchangé. Le niveau 2 a 15 questions.
+- Le quiz, les portes et l'ami ne reposent plus les mêmes questions (islam, sourates). Les tests le vérifient.
+- Voix : une consigne en attente (Android) n'est plus lue après la réponse de l'enfant.
+- Vieux iPad (Safari < 16) et écrans à encoche : affichage corrigé.
+- Récitations mp3 : gardées hors-ligne après leur première écoute, plus de téléchargement global.
+
+Le détail est dans `docs/TODO.md`, section « Revue du code et version Docker ».
+
+## Mise en ligne (VPS de dimatlas.com)
+
+Le VPS héberge aussi d'autres sites (`dimatlas.com`, `salawat`, `portail`, `docker`) : ne pas les toucher.
+
+| Élément | Valeur |
+|---|---|
+| Dossier du projet | `/opt/little-heroes` (clone du dépôt GitHub) |
+| Conteneur | `little-heroes`, image `little-heroes-academy:latest`, port `127.0.0.1:8080` |
+| nginx du VPS | `/etc/nginx/sites-available/heroes.dimatlas.com` (copie de `deploy/nginx-vps.conf`), lien dans `sites-enabled/` |
+| https | Certbot, comme les autres sites du VPS |
+| Données côté serveur | aucune : la progression des enfants reste dans le navigateur (`localStorage`) |
+
+**Mettre à jour le site** après un `git push` sur `main` :
+
+```bash
+cd /opt/little-heroes && git pull && docker compose -f docker-compose.prod.yml up -d --build
+docker image prune -f      # de temps en temps
+```
+
+**Reste à faire** (voir `docs/TODO.md`) :
+
+1. 👤 Créer l'enregistrement DNS **A `heroes`** dans la zone `dimatlas.com` (hPanel → Domaines → DNS),
+   vers la même IP que `dimatlas.com`.
+2. Sur le VPS : `certbot --nginx -d heroes.dimatlas.com` (https et redirection http → https).
+3. 👤 Sur la tablette : ouvrir https://heroes.dimatlas.com, « Ajouter à l'écran d'accueil », jouer en mode avion,
+   **écouter le son et les voix** (non vérifiable automatiquement).
+
+## Décisions en attente du propriétaire
+
+- **Contenu religieux à relire par un adulte** : sens des beaux mots, piliers, noms des prières,
+  phrases sur les sourates (tâche 👤 dans `docs/TODO.md`).
+- **Niveau 1 d'islam** : seulement 5 questions ; les portes et l'ami reposent donc des questions du quiz.
+  Il en faudrait au moins 7 de plus, écrites ou validées par un adulte. Ne pas en inventer.
+- **Essai sur une vraie tablette** : son, voix arabe, taille des boutons, portrait et paysage.
+
+## Pièges à connaître
+
+- Ne **jamais** relancer `scripts/add-content.mjs` (écrase du contenu fait à la main).
+- Dans `islamQuestions` et `pillarsQuestions`, la bonne réponse est toujours la **première** de `choices`.
+- En shell, écrire `2>"/dev/null"` entre guillemets (voir `CLAUDE.md`).
+- Le dépôt est **public** : n'y mettre ni adresse IP, ni clé, ni mot de passe, ni information sur les enfants.

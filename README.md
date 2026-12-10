@@ -4,6 +4,10 @@ Jeu éducatif (arabe, anglais, islam) pour enfants de 6 à 10 ans.
 Vue 3 + Vite + Bootstrap 5, 100 % dans le navigateur, sans serveur ni compte. Version 0.4 :
 **installable sur la tablette** et **jouable sans réseau** (PWA), livrée dans une **image Docker**.
 
+- En ligne : **https://heroes.dimatlas.com**
+- Code : https://github.com/siabdel25/little-heroes-academy (public)
+- Où en est le projet, en une page : **[HANDOFF.md](HANDOFF.md)**
+
 ![L'accueil sur ordinateur](docs/accueil-ordinateur.png)
 
 ## Les documents du projet
@@ -12,6 +16,7 @@ Le guide d'essai et toutes les consignes sont dans `docs/`. L'essentiel tient en
 
 | Fichier | À quoi il sert |
 |---|---|
+| `HANDOFF.md` | **Passation** : état actuel, ce qui tourne en ligne, ce qui reste à faire |
 | `docs/DEPLOIEMENT.md` | **Mise en ligne sur un VPS Hostinger (Debian 13)** : Docker, nginx, https, tablette |
 | `docs/MISE_EN_ROUTE.md` | Guide pas à pas : installer, jouer, tester sur tablette, travailler avec Claude Code |
 | `docs/CAHIER_DES_CHARGES.md` | Ce que le jeu doit être : objectifs, mécaniques, contenu, règles |
@@ -23,7 +28,8 @@ Le guide d'essai et toutes les consignes sont dans `docs/`. L'essentiel tient en
 ## Continuer avec Claude Code
 
 ```bash
-git init && git add . && git commit -m "Version de départ"
+git clone https://github.com/siabdel25/little-heroes-academy.git
+cd little-heroes-academy
 npm install
 claude            # puis coller le « Prompt 1 » de docs/PROMPT_LANCEMENT.md
 ```
@@ -60,13 +66,19 @@ La procédure complète est dans **[docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)** 
 Docker, projet, `docker-compose.prod.yml` (port 8080 lié à `127.0.0.1` seulement), nginx du VPS +
 Certbot pour le https, installation sur la tablette, mises à jour et dépannage.
 
+Le jeu tourne sur le VPS de `dimatlas.com`, dans `/opt/little-heroes`, à l'adresse
+https://heroes.dimatlas.com (détails dans [HANDOFF.md](HANDOFF.md)).
+
 ```bash
-# une fois sur le VPS
-git clone <dépôt> ~/little-heroes && cd ~/little-heroes
+# première installation (déjà faite)
+git clone https://github.com/siabdel25/little-heroes-academy.git /opt/little-heroes && cd /opt/little-heroes
 docker compose -f docker-compose.prod.yml up -d --build
-sudo cp deploy/nginx-vps.conf /etc/nginx/sites-available/little-heroes   # remplacer le domaine
-sudo ln -s /etc/nginx/sites-available/little-heroes /etc/nginx/sites-enabled/ && sudo nginx -t
-sudo certbot --nginx -d jeu.tondomaine.fr
+cp deploy/nginx-vps.conf /etc/nginx/sites-available/heroes.dimatlas.com
+ln -s ../sites-available/heroes.dimatlas.com /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx
+certbot --nginx -d heroes.dimatlas.com
+
+# chaque nouvelle version : pousser sur GitHub (main), puis sur le VPS
+cd /opt/little-heroes && git pull && docker compose -f docker-compose.prod.yml up -d --build
 ```
 
 ## Installer sur la tablette (PWA)
