@@ -73,7 +73,7 @@ Niveaux joués de bout en bout : Anglais « Animals », Arabe « Alif → Hâ »
 
 À vérifier ou à corriger :
 
-- [x] 🟡 « Les mots du cœur » (Islam, niveau 1) : pas d'étape « J'apprends » et le quiz commençait par « Combien y a-t-il de piliers ? ». *(Corrigé : les 5 questions des beaux mots passent d'abord ; la théorie (piliers, prières) va au niveau 2, avec la question du partage. Un niveau d'islam ne répète aucune question entre quiz et portes.)*
+- [x] 🟡 « Les mots du cœur » (Islam, niveau 1) : pas d'étape « J'apprends » et le quiz commençait par « Combien y a-t-il de piliers ? ». *(Corrigé : le niveau 1 ne garde que les 5 questions des beaux mots. Les questions sur les piliers, les 5 prières, le Ramadan, le Coran et le partage sont au niveau 2 « Les 5 piliers » (15 questions). Une première version les avait supprimées au lieu de les déplacer : remises mot pour mot depuis la version de départ.)*
 - [ ] 🟢 Carte d'anglais : deux palmiers ont une teinte bleu foncé (ligne 3, colonnes 4 et 6 de la carte) au lieu du marron. Voulu ? À regarder dans `MazeGame.vue` et `maps`.
 - [x] 🟢 Liste des niveaux : « ⭐⭐⭐ » s'affiche avant tout jeu : ce sont bien des étoiles grisées (classe `.dim`), vérifié sur capture tablette.
 - [x] 🟢 Test automatique (tâche A2) : le joueur automatique interdit la case `G` tant que les 3 portes ne sont pas ouvertes (`prochainPas` dans `e2e/jeu.js`) et le test des cartes vérifie que les portes restent accessibles sans passer par le trésor.
@@ -94,6 +94,17 @@ Défauts trouvés à la revue et corrigés :
 - **Sourates** : « Quel verset vient juste après ? » pouvait revenir avec le même verset ; les questions sont construites en écartant les doublons.
 - **Responsive** : nom de l'étape invisible sur téléphone, score repoussé seul à la ligne sur 320 px, défilement latéral en tablette (champ de l'espace parent), bouton « Espace parent » de 39 px (loi des 48 px). Les quatre sont corrigés et couverts par des tests.
 - **Docker** : démarrage sans privilèges impossible tant que la configuration, les caches nginx et `/run` n'appartenaient pas à `nginx` ; en-têtes de sécurité perdus dans certaines pages (règle nginx des `add_header` répétés) ; corrigé et vérifié par requêtes.
+
+Deuxième revue (déc. 2026), corrigé :
+
+- **4 questions d'islam perdues** (combien de piliers, combien de prières, Ramadan, Coran) : remises au niveau 2, texte d'origine inchangé.
+- **Répétitions en islam** : le quiz, les portes et l'ami reposaient les mêmes questions, dans le même ordre (tirage « en boucle »). Désormais chaque épreuve a ses propres questions ; si le thème en manque (niveau 1 : 5 questions), l'épreuve en manque refait un tirage au hasard (révision). Les tests vérifient aussi les répétitions d'une épreuve à l'autre.
+- **Sourates** : questions mélangées (le titre et le nombre de versets n'arrivent plus toujours en dernier) ; code de « dédoublonnage » inutile retiré, chaque question ayant déjà son propre verset.
+- **Anglais** : le quiz posait les mots dans un ordre fixe (trié par emoji) ; retiré.
+- **Voix** : une consigne qui attendait le chargement des voix (Android) pouvait être lue après la réponse de l'enfant ; elle est abandonnée si une autre voix a été demandée entre-temps.
+- **Vieux iPad** (Safari < 16) : `overflow: hidden` avant `overflow: clip`, sinon la page défilait sur le côté. Marges des écrans à encoche (`safe-area-inset`).
+- **Récitations mp3** : elles ne sont plus toutes téléchargées à la première visite ; chacune est gardée pour le hors-ligne après sa première écoute (cache `mp3-recitations`).
+- **Déploiement** : port du conteneur réglable (`HEROES_PORT` dans `.env`) si 8080 est déjà pris sur le VPS ; domaine `heroes.dimatlas.com` dans `deploy/nginx-vps.conf` et `docs/DEPLOIEMENT.md`.
 
 Ajouté : vérification d'une image Docker de bout en bout en une commande, tests PWA (manifeste, icônes, hors-ligne), captures d'écran dans `docs/`.
 
