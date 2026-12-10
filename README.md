@@ -1,25 +1,31 @@
 # Little Heroes Academy
 
 Jeu éducatif (arabe, anglais, islam) pour enfants de 6 à 10 ans.
-Vue 3 + Vite + Bootstrap 5, 100 % dans le navigateur, sans serveur ni compte. Version 0.3.
+Vue 3 + Vite + Bootstrap 5, 100 % dans le navigateur, sans serveur ni compte. Version 0.4 :
+**installable sur la tablette** et **jouable sans réseau** (PWA), livrée dans une **image Docker**.
+
+![L'accueil sur ordinateur](docs/accueil-ordinateur.png)
 
 ## Les documents du projet
 
+Le guide d'essai et toutes les consignes sont dans `docs/`. L'essentiel tient en une page : ce fichier.
+
 | Fichier | À quoi il sert |
 |---|---|
-| `MISE_EN_ROUTE.md` | Guide pas à pas : installer, jouer, tester sur tablette, travailler avec Claude Code |
-| `CAHIER_DES_CHARGES.md` | Ce que le jeu doit être : objectifs, mécaniques, contenu, règles |
-| `ROADMAP.md` | Les grandes étapes (v0.4 → v1.0) dans l'ordre |
-| `TODO.md` | Les tâches concrètes, cochables |
+| `docs/DEPLOIEMENT.md` | **Mise en ligne sur un VPS Hostinger (Debian 13)** : Docker, nginx, https, tablette |
+| `docs/MISE_EN_ROUTE.md` | Guide pas à pas : installer, jouer, tester sur tablette, travailler avec Claude Code |
+| `docs/CAHIER_DES_CHARGES.md` | Ce que le jeu doit être : objectifs, mécaniques, contenu, règles |
+| `docs/ROADMAP.md` | Les grandes étapes (v0.4 → v1.0) dans l'ordre |
+| `docs/TODO.md` | Les tâches concrètes, cochables |
+| `docs/PROMPT_LANCEMENT.md` | Les prompts à coller dans Claude Code |
 | `CLAUDE.md` | Les instructions lues automatiquement par Claude Code |
-| `PROMPT_LANCEMENT.md` | Les prompts à coller dans Claude Code |
 
 ## Continuer avec Claude Code
 
 ```bash
 git init && git add . && git commit -m "Version de départ"
 npm install
-claude            # puis coller le « Prompt 1 » de PROMPT_LANCEMENT.md
+claude            # puis coller le « Prompt 1 » de docs/PROMPT_LANCEMENT.md
 ```
 
 ## Lancer le jeu
@@ -27,13 +33,66 @@ claude            # puis coller le « Prompt 1 » de PROMPT_LANCEMENT.md
 ```bash
 npm install
 npm run dev      # ouvre http://localhost:5173
-npm run build    # crée le dossier dist/ à déposer sur Netlify ou GitHub Pages
+npm run build    # crée le dossier dist/ : jeu complet + manifeste + service worker + icônes
+npm run serve    # sert dist/ comme un vrai serveur sur http://localhost:4173
 ```
+
+## Docker (version prête à donner)
+
+```bash
+npm run docker:build          # construit l'image (jeu construit, puis servi par nginx)
+npm run docker:run            # démarre sur http://localhost:8080
+# ou, en une commande :
+docker compose up -d --build
+```
+
+- Depuis la tablette, ouvrir `http://ADRESSE-DE-L-ORDINATEUR:8080` (même réseau Wi-Fi).
+- Le conteneur démarre sans privilèges (`USER nginx`), écoute sur le port 8080 et se déclare
+  « healthy » quand la page répond. Un `docker compose down` l'arrête.
+- La vérification complète : `PW_CHANNEL=chrome npm run test:docker`. Elle construit l'image,
+  joue de vraies parties **dans le conteneur**, coupe le réseau pour vérifier le hors-ligne et
+  contrôle les écrans de téléphone (320 px) et de tablette (aucun débordement, boutons ≥ 48 px).
+- À savoir quand BuildKit n'est pas disponible (Docker Desktop absent) : `DOCKER_BUILDKIT=0 docker build -t little-heroes-academy .`.
+
+## Mettre en ligne sur un VPS (Hostinger, Debian 13)
+
+La procédure complète est dans **[docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)** : compte et pare-feu,
+Docker, projet, `docker-compose.prod.yml` (port 8080 lié à `127.0.0.1` seulement), nginx du VPS +
+Certbot pour le https, installation sur la tablette, mises à jour et dépannage.
+
+```bash
+# une fois sur le VPS
+git clone <dépôt> ~/little-heroes && cd ~/little-heroes
+docker compose -f docker-compose.prod.yml up -d --build
+sudo cp deploy/nginx-vps.conf /etc/nginx/sites-available/little-heroes   # remplacer le domaine
+sudo ln -s /etc/nginx/sites-available/little-heroes /etc/nginx/sites-enabled/ && sudo nginx -t
+sudo certbot --nginx -d jeu.tondomaine.fr
+```
+
+## Installer sur la tablette (PWA)
+
+1. Ouvrir le jeu **en https** dans le navigateur de la tablette (adresse du VPS, ou `http://localhost` en local : une page en simple http ne peut pas s'installer).
+2. Menu du navigateur → **« Ajouter à l'écran d'accueil »** (Android/Chrome) ou **Partager → Sur l'écran d'accueil** (iPhone/iPad).
+3. Le jeu s'ouvre en plein écran, avec l'icône de Nour. Après la première visite, il se lance **sans réseau**.
+
+En ligne : `dist/` se dépose tel quel sur Netlify, GitHub Pages ou tout serveur statique ; le
+manifeste et le service worker utilisent des chemins relatifs, donc un sous-dossier marche aussi.
 
 ## Architecture des fichiers
 
 ```
-index.html              page d'accueil (charge la police et l'application)
+index.html              page d'accueil (icon, manifeste, thème de la PWA)
+vite.config.js          construction + PWA (vite-plugin-pwa : manifeste, service worker)
+public/icon.svg         icône de Nour ; icon-*.png et apple-touch-icon.png fabriqués par npm run icons
+Dockerfile              image Docker : construction (Node), puis nginx qui sert dist/
+nginx.conf              en-têtes (cache, sécurité), service worker et manifeste non mis en cache
+nginx-securite.conf     en-têtes de sécurité (CSP : aucun appel extérieur, ni caméra ni micro)
+docker-compose.yml      lancement en une commande (port 8080)
+scripts/
+├── serve-dist.mjs      petit serveur de dist/ avec les bons en-têtes (tests et essai tablette)
+├── make-icons.mjs      fabrique les icônes PNG à partir de icon.svg
+└── test-docker.mjs     construit et teste l'image de bout en bout
+docs/                   cahier des charges, roadmap, TODO, guide, prompts, captures
 src/
 ├── main.js             démarre Vue et charge Bootstrap + le thème
 ├── App.vue             écrans (accueil, monde, épreuves, résultat, espace parent) et score
@@ -57,7 +116,7 @@ src/
 - **Monde 1 – La Caverne des Lettres (arabe)** : 9 niveaux. Niveaux 1 à 5 : les 28 lettres. Niveaux 6 à 9 « Je lis des mots » : 28 mots entiers à décomposer en lettres, reconnaître à l'écoute et reconstruire lettre par lettre.
 - **Monde 2 – L'Île des Mots (anglais)** : animaux, couleurs, nombres de 1 à 10, nourriture, petites phrases.
 - **Monde 3 – Le Jardin des Prophètes (islam)** : les mots du cœur, les 5 piliers, puis les sourates Al-Fâtiha, Al-Ikhlâs, Al-Kawthar, Al-Falaq et An-Nâs.
-- Chaque niveau = 4 épreuves : quiz, association, carte au trésor, ami à aider. Les niveaux avec des choses à retenir (sourates, piliers, phrases) commencent par une étape « J'apprends ».
+- Chaque niveau = 4 épreuves : quiz (5 questions), association (5 paires), carte au trésor (3 portes) et ami à aider (4 questions, ou 5 quand le niveau a assez de contenu : islam et lecture de mots). Les niveaux avec des choses à retenir (sourates, piliers, phrases) commencent par une étape « J'apprends ».
 - Points : +10 du premier coup, +5 sinon, +5 toutes les 3 bonnes réponses d'affilée, +5 par étoile ramassée, +50 par niveau.
 - 1 à 3 étoiles par niveau, un autocollant par niveau terminé.
 - Espace parent (protégé par une multiplication) : couper la voix, la voix de synthèse sur les versets ou les sons, débloquer tous les niveaux, remettre à zéro.
@@ -81,23 +140,31 @@ Tout est dans `src/content.json`.
 ## Tests
 
 ```bash
-npm test                 # tout : tests unitaires puis parcours dans le navigateur
-npm run test:unit        # Vitest : génère 300 fois chaque niveau, contrôle toutes les cartes (rapide)
-npm run test:e2e         # Playwright : joue des niveaux de bout en bout dans un vrai navigateur
+npm test                        # tout : tests unitaires puis parcours dans le navigateur
+npm run test:unit               # Vitest : 300 générations de chaque niveau + toutes les cartes
+npm run test:e2e                # Playwright : joue des niveaux entiers dans un vrai navigateur
+PW_CHANNEL=chrome npm run test:e2e     # avec le Chrome déjà installé (Chromium absent)
+E2E_ALL=1 PW_CHANNEL=chrome npm run test:e2e   # les 19 niveaux (environ 1 minute)
+PW_CHANNEL=chrome npm run test:docker  # image Docker : parcours dedans, hors-ligne, écrans étroits
 ```
 
-- `tests/` : génération des niveaux (5 quiz, 5 paires, 3 portes, 4 questions d'ami ou 4 mots, 3 choix sans doublon, bonne réponse valide) et cartes (7×9, symboles connus, tout atteignable depuis `S`, portes accessibles sans traverser le trésor).
-- `e2e/` : un « joueur automatique » (`jeu.js`) joue chaque épreuve, y compris la carte au trésor (recherche de chemin, énigmes, boussole). Il vérifie aussi qu'il n'y a aucune erreur JavaScript ni appel vers un site extérieur.
-- Première fois sur une machine : `npx playwright install chromium`. Pour utiliser le Google Chrome déjà installé : `PW_CHANNEL=chrome npm run test:e2e`.
-- Par défaut, 7 niveaux sont joués (un par monde, plus un de chaque autre sorte d'épreuve). `E2E_ALL=1 npm run test:e2e` joue les 19 niveaux (environ 1 minute).
-- Ces tests **ne vérifient ni le son, ni la voix, ni l'affichage sur tablette** : cela se contrôle à la main sur un vrai appareil.
+- `tests/` : génération des niveaux (5 quiz, 5 paires, 3 portes, 4 ou 5 questions d'ami ou 4 mots,
+  3 choix sans doublon, bonne réponse valide, **aucune question en double dans une épreuve**) et
+  cartes (7×9, symboles connus, tout atteignable depuis `S`, portes accessibles sans traverser le trésor).
+- `e2e/` : un « joueur automatique » (`jeu.js`) joue chaque épreuve, y compris la carte au trésor.
+  `pwa.spec.js` vérifie le manifeste et les icônes, le jeu **sans réseau après la première visite**,
+  les libellés en petit, l'absence de défilement latéral et les boutons ≥ 48 px sur téléphone.
+  Aucun appel vers un site extérieur ni erreur JavaScript n'est toléré (`fixtures.js`).
+- Ces tests **ne vérifient ni le son, ni la voix, ni l'affichage d'une vraie tablette** : cela se
+  contrôle à la main (`docs/MISE_EN_ROUTE.md`).
 
-## Mettre en ligne
+## Mettre en ligne (sans VPS)
 
-`npm run build` crée `dist/`. Glissez ce dossier sur https://app.netlify.com/drop pour obtenir un lien à ouvrir sur la tablette. Le dossier `public/audio/` (récitations mp3) est inclus dans le build.
+`npm run build` crée `dist/`. Glissez ce dossier sur https://app.netlify.com/drop pour obtenir un lien à ouvrir sur la tablette. Le dossier `public/audio/` (récitations mp3) est inclus dans le build. Sur un serveur à soi, `nginx.conf` donne les en-têtes à reprendre (notamment `sw.js` non mis en cache). Pour un VPS Hostinger, voir [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 
 ## Limites connues et suite
 
 - **Voix arabe** : dépend des voix installées sur l'appareil. Sans voix arabe, le texte et la translittération restent affichés.
+- **Hors-ligne** : les récitations mp3 (`public/audio/*.mp3`) sont mises en cache dès qu'elles sont écoutées une fois ; sans elles, la voix de synthèse reste disponible ou le texte s'affiche.
 - **3D / Blender** : Blender ne tourne pas dans le navigateur. Le MVP est en 2D (SVG + CSS). Pour la 3D : modéliser dans Blender, exporter en `.glb`, afficher avec Three.js.
-- **À faire** : voir `ROADMAP.md` et `TODO.md`.
+- **À faire** : voir `docs/ROADMAP.md` et `docs/TODO.md`.

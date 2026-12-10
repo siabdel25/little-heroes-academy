@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône du jeu : Nour la chatte, notre mascotte (même dessin que src/components/Mascot.vue).
+       Sert de logo de l'application une fois ajoutée à l'écran d'accueil (PWA).
+       Contours épaissis, dessin agrandi : lisible même en tout petit. Aucun chat connu n'est imité. -->
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#59C9FF"/>
+      <stop offset="1" stop-color="#A6E6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#ciel)"/>
+  <g transform="translate(256 256) scale(1.2) translate(-256 -256)">
+  <g stroke="#2b2140" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <!-- oreilles -->
+    <path d="M134 226 L126 92 L246 160 Z" fill="#FFB02E"/>
+    <path d="M378 226 L386 92 L266 160 Z" fill="#FFB02E"/>
+    <path d="M150 186 L145 128 L204 160 Z" fill="#FF8FB8" stroke-width="9"/>
+    <path d="M362 186 L367 128 L308 160 Z" fill="#FF8FB8" stroke-width="9"/>
+    <!-- tête -->
+    <ellipse cx="256" cy="292" rx="178" ry="152" fill="#FFC94A"/>
+    <ellipse cx="256" cy="344" rx="78" ry="52" fill="#FFF4D6" stroke-width="0"/>
+    <!-- moustaches -->
+    <path d="M52 286 H120 M52 332 H120 M384 286 H452 M384 332 H452" stroke-width="10" fill="none"/>
+    <!-- nez et bouche -->
+    <path d="M232 312 H280 L256 340 Z" fill="#FF6FA5" stroke-width="12"/>
+    <path d="M256 340 Q226 388 204 364 M256 340 Q286 388 308 364" fill="none" stroke-width="12"/>
+    <!-- yeux -->
+    <ellipse cx="188" cy="258" rx="38" ry="46" fill="#fff"/>
+    <ellipse cx="324" cy="258" rx="38" ry="46" fill="#fff"/>
+    <circle cx="196" cy="266" r="19" fill="#2b2140" stroke-width="0"/>
+    <circle cx="316" cy="266" r="19" fill="#2b2140" stroke-width="0"/>
+    <circle cx="204" cy="254" r="7" fill="#fff" stroke-width="0"/>
+    <circle cx="324" cy="254" r="7" fill="#fff" stroke-width="0"/>
+    <!-- nœud rose -->
+    <path d="M298 132 q40 -48 72 0 q-32 38 -72 0 Z M298 132 q-40 -48 -72 0 q32 38 72 0 Z" fill="#FF4F8B" stroke-width="12"/>
+  </g>
+  </g>
+</svg>

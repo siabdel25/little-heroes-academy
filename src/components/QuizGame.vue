@@ -27,15 +27,17 @@ function next() {
 
 <template>
   <div>
+    <!-- « Ami à aider » : le personnage demande de l'aide (jamais de combat, jamais d'échec). -->
     <div v-if="boss" class="boss">
-      <div class="boss-face" :class="{ happy: helped === questions.length }">{{ boss.emoji }}</div>
-      <div class="bubble">
+      <div class="boss-face" :class="{ happy: helped === questions.length }" aria-hidden="true">{{ boss.emoji }}</div>
+      <div class="bubble boss-bubble">
         <strong>{{ boss.name }}</strong><br>{{ helped === questions.length ? 'Merci, mon héros ! Tu m\'as beaucoup aidé !' : boss.text }}
         <div class="gauge" :aria-label="`Aide : ${helped} sur ${questions.length}`">
           <span v-for="n in questions.length" :key="n">{{ n <= helped ? '💛' : '🤍' }}</span>
         </div>
       </div>
     </div>
+    <!-- Quiz : une barre de progression, puis la question. -->
     <div v-else class="progress toon-progress mb-3" role="progressbar" :aria-valuenow="index + 1" aria-valuemin="1" :aria-valuemax="questions.length">
       <div class="progress-bar" :style="{ width: ((index + (solved ? 1 : 0)) / questions.length) * 100 + '%' }"></div>
     </div>

@@ -2,7 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- `viewport-fit=cover` : le jeu utilise aussi les bords de l'écran des tablettes sans bouton
+     (encoches, coins arrondis). `interactive-widget=resizes-content` : le clavier ne cache pas les boutons. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Little Heroes Academy : jeu éducatif pour enfants de 6 à 10 ans (arabe, anglais, islam), qui fonctionne sans réseau.">
+<meta name="theme-color" content="#59C9FF">
+<!-- Application installable (PWA) : manifeste et icônes fabriqués lors du build (vite-plugin-pwa). -->
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- Sur iPhone et iPad, l'application s'ouvre en plein écran depuis l'écran d'accueil. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Little Heroes">
 <title>Little Heroes Academy</title>
 </head>
 <body>

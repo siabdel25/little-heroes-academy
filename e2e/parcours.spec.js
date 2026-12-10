@@ -31,7 +31,8 @@ for (const { monde, i, epreuves } of niveaux) {
 
     expect(await jouerNiveau(page)).toEqual(epreuves)
 
-    await expect(page.getByRole('heading', { name: 'Bravo, petit héros !' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Bravo, petit héros !' })).toBeVisible()
+    // Le quiz affiche 5 questions ; l'ami peut en poser 4 ou 5 selon le niveau (voir jeu.js).
     const sauvegarde = await lireSauvegarde(page)
     expect(sauvegarde.stars[`${monde}-${i}`], 'étoiles enregistrées').toBeGreaterThanOrEqual(1)
     expect(sauvegarde.points, 'points enregistrés').toBeGreaterThan(50)   // au moins le +50 du niveau

@@ -16,6 +16,8 @@ grid.forEach((row, y) => row.forEach((c, x) => { if (c === 'S') { pos.x = x; pos
 
 const keys = ref(0)
 const NEEDED = 3
+// Nombre de portes restantes, au singulier ou au pluriel (« encore 1 porte », « encore 2 portes »).
+const gatesLeft = () => { const n = NEEDED - keys.value; return n <= 1 ? `${n} porte` : `${n} portes` }
 const hint = ref('Utilise les flèches pour avancer. Ouvre les 3 portes 🚪 puis rejoins le trésor 💎 !')
 const gate = ref(null)      // { q, x, y, solved }
 const compass = ref(null)   // { dir, x, y, missed }
@@ -41,7 +43,7 @@ function move(dir) {
     return
   }
   if (t === 'G' && keys.value < NEEDED) {
-    hint.value = `Le trésor est fermé ! Il te faut encore ${NEEDED - keys.value} clé(s) 🔑. Cherche les portes 🚪.`
+    hint.value = `Le trésor est fermé ! Il te faut encore ${gatesLeft()} 🔑. Cherche ${NEEDED - keys.value <= 1 ? 'la porte' : 'les portes'} 🚪.`
     return sfx.bump()
   }
   pos.x = x; pos.y = y
@@ -79,7 +81,7 @@ function closeGate() {
   keys.value++
   sfx.door()
   gate.value = null
-  hint.value = keys.value >= NEEDED ? '🔑 Tu as toutes les clés ! Va vite au trésor 💎 !' : `🔑 Porte ouverte ! Encore ${NEEDED - keys.value} porte(s).`
+  hint.value = keys.value >= NEEDED ? '🔑 Tu as toutes les clés ! Va vite au trésor 💎 !' : `🔑 Porte ouverte ! Encore ${gatesLeft()}.`
 }
 
 function onKey(e) {

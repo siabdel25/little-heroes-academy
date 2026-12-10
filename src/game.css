@@ -21,7 +21,10 @@ body {
 .sky {
   min-height: 100vh;
   position: relative;
-  overflow: hidden;
+  /* `clip`, et non `hidden` : le décor (nuages, collines) est rogné au bord, mais le défilement de la
+     page reste normal. Avec `hidden`, le champ d'écriture de l'espace parent repousse la page,
+     qui commence alors à défiler à droite sur tablette. */
+  overflow: clip;
   background: linear-gradient(#59C9FF 0%, #A6E6FF 55%, #D9F6FF 100%);
   padding-bottom: 140px;
 }
@@ -42,7 +45,7 @@ body {
 .topbar { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 6px; position: relative; z-index: 2; }
 .brand { flex: 1; font-weight: 800; font-size: clamp(1.1rem, 3.5vw, 1.7rem); color: #fff; text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); letter-spacing: .5px; }
 .score-pill { background: #fff; border: 4px solid var(--ink); border-radius: 999px; padding: 2px 16px; font-weight: 800; font-size: 1.25rem; box-shadow: 0 4px 0 var(--ink); font-variant-numeric: tabular-nums; }
-.game { position: relative; z-index: 2; max-width: 900px; }
+.game { position: relative; z-index: 2; max-width: 900px; width: 100%; }
 .title { text-align: center; font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 10px 0 18px; text-wrap: balance; }
 
 /* Boutons */
@@ -90,7 +93,18 @@ body {
 .stage-pill { background: rgba(255, 255, 255, .6); border: 3px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: .95rem; opacity: .6; }
 .stage-pill.on { background: var(--yellow); opacity: 1; }
 .stage-pill.done { background: var(--green); opacity: 1; }
-.stage-pill.run { margin-left: auto; background: #fff; opacity: 1; font-variant-numeric: tabular-nums; }
+.stage-pill.run { margin-left: auto; background: #fff; opacity: 1; font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
+.stage-pill .stage-name { margin-left: 6px; }
+/* Sur un petit téléphone : deux étapes par ligne, nom compris. Le nom de l'étape en cours
+   s'affiche sur deux lignes si besoin, jamais tronqué. */
+@media (max-width: 575.98px) {
+  .stage-bar { gap: 6px; }
+  .stage-pill { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 2px 8px; font-size: .9rem; line-height: 1.15; }
+  .stage-pill.on { order: -1; }                       /* l'étape en cours passe en premier */
+  .stage-pill .stage-name { margin-left: 4px; overflow-wrap: anywhere; }
+  .stage-pill.on .stage-name { order: -1; margin: 0 4px 0 0; }
+  .stage-name.non-courante { display: none; }          /* pas la place : l'icône suffit */
+}
 .toon-progress { height: 18px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; }
 .toon-progress .progress-bar { background: var(--green); transition: width .4s; }
 
@@ -117,6 +131,7 @@ body {
 
 .boss { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .boss-face { font-size: 4.2rem; line-height: 1; animation: bob 2s ease-in-out infinite; }
+.boss-bubble { flex: 1; min-width: 0; }
 .boss-face.happy { animation: wiggle .6s 3; }
 .gauge { font-size: 1.2rem; margin-top: 2px; }
 

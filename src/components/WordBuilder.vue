@@ -63,7 +63,7 @@ function next() {
   <div>
     <div class="boss">
       <div class="boss-face" :class="{ happy: helped === words.length }">{{ boss.emoji }}</div>
-      <div class="bubble">
+      <div class="bubble boss-bubble">
         <strong>{{ boss.name }}</strong><br>{{ helped === words.length ? 'Merci, mon héros ! Tous mes mots sont réparés !' : boss.text }}
         <div class="gauge" :aria-label="`Aide : ${helped} sur ${words.length}`">
           <span v-for="n in words.length" :key="n">{{ n <= helped ? '💛' : '🤍' }}</span>
