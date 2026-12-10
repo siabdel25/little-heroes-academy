@@ -23,10 +23,14 @@ body {
   position: relative;
   /* `clip`, et non `hidden` : le décor (nuages, collines) est rogné au bord, mais le défilement de la
      page reste normal. Avec `hidden`, le champ d'écriture de l'espace parent repousse la page,
-     qui commence alors à défiler à droite sur tablette. */
+     qui commence alors à défiler à droite sur tablette.
+     `hidden` reste écrit avant : les vieux iPad (Safari < 16) ne connaissent pas `clip` et sans lui
+     tout le décor déborderait. */
+  overflow: hidden;
   overflow: clip;
   background: linear-gradient(#59C9FF 0%, #A6E6FF 55%, #D9F6FF 100%);
-  padding-bottom: 140px;
+  /* Marges des écrans à encoche (`viewport-fit=cover` dans index.html) : 0 sur les autres écrans. */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) calc(140px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
 }
 .cloud { position: absolute; width: 180px; height: 56px; background: #fff; border-radius: 60px; opacity: .9; animation: drift 60s linear infinite; }
 .cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
