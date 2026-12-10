@@ -2,9 +2,6 @@
 // Pour ajouter des mots ou des questions : modifier content.json, pas ce fichier.
 import content from './content.json'
 
-// Éléments d'indice `from` (inclus) à `to` (exclu). `to` peut dépasser la liste : elle ne s'allonge pas.
-const splitAt = (arr, from, to) => [...arr].slice(from, to)
-
 export const shuffle = arr => {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
@@ -100,10 +97,8 @@ function englishLevel(list, gate) {
     w, list, x => ({ big: x.emoji }))
   const where = w => question({ prompt: gate(w), big: '🔎', say: [{ text: gate(w), lang: 'en' }], info: `« ${w.en} » veut dire ${w.fr}.` },
     w, list, x => ({ big: x.emoji }))
-  // Le quiz montre deux fois l'image d'un mot (« Comment dit-on… ? » sans écoute) : on y met des
-  // images différentes, pour que deux questions ne soient jamais identiques dans la même épreuve.
+  // Chaque épreuve a ses propres mots (voir `repartir`) : deux questions ne sont jamais identiques.
   const [quizWords, gateWords, bossWords] = repartir(list, [5, 3, 4])
-  quizWords.sort((a, b) => (a.emoji < b.emoji ? -1 : a.emoji > b.emoji ? 1 : 0))
   const sorts = [name, listen, name, listen, name]
   return {
     quiz: quizWords.map((w, i) => sorts[i](w)),
@@ -134,22 +129,8 @@ function phraseLevel() {
 }
 
 // ---------- Monde 3 : islam ----------
-// Sous-liste d'indices `debut` (inclus) à `fin` (exclu). Écrite sans `slice` : avec un excellent
-// optimisateur (le testeur Vitest embarqué), les appels `slice` qui dépassent la fin de la liste
-// peuvent renvoyer des éléments au lieu de rien. Ici, on boucle, et le résultat est garanti.
-function prendre(liste, debut, fin) {
-  const out = []
-  for (let i = debut; i < Math.min(fin ?? liste.length, liste.length); i++) out.push(liste[i])
-  return out
-}
-
-// Dans « Les mots du cœur », les 5 premières questions du thème passent d'abord ;
-// la théorie (piliers, prières) ne complète que s'il en faut davantage.
-const HEART_WORDS = 5
-
 // Questions simples : la bonne réponse est toujours la première dans content.json.
-// Un niveau tire TOUT son lot sans répétition : 5 (quiz) + 3 (portes) + 4 ou 5 (ami).
-function qaLevel(questions, pairs, cards, theoryFrom) {
+function qaLevel(questions, pairs, cards) {
   const toQ = q => {
     const good = q.choices[0]
     const items = shuffle(q.choices)
@@ -159,21 +140,22 @@ function qaLevel(questions, pairs, cards, theoryFrom) {
       choices: items.map(c => ({ text: c })), answer: items.indexOf(good),
     }
   }
-  // Un seul tirage pour tout le niveau, sans répétition : 5 (quiz) + 3 (portes) + le reste (ami).
-  // Au-delà du lot disponible, on repart du début (révision).
-  const debut = theoryFrom ?? questions.length
-  const lot = shuffle([...prendre(questions, 0, debut), ...prendre(questions, debut, questions.length)])
-  const nombre = lot.length
-  const indices = (from, taille) => Array.from({ length: Math.min(taille, nombre) }, (_, k) => (from + k) % nombre)
-  const questionsDe = (from, taille) => indices(from, taille).map(i => toQ(lot[i]))
-  const reste = Math.max(0, nombre - 8)
+  // Un seul tirage pour tout le niveau : 5 (quiz), puis 3 (portes), puis 4 ou 5 (ami), chaque
+  // épreuve ayant ses propres questions. Si le thème n'en a pas assez (moins de 8 pour les portes,
+  // moins de 12 pour l'ami), l'épreuve en manque refait un tirage au hasard dans tout le thème
+  // (révision) : jamais la même série dans le même ordre.
+  const lot = shuffle(questions)
+  const suite = (debut, n) => {
+    const part = lot.slice(debut, debut + n)
+    return part.length === n ? part : sample(questions, n)
+  }
+  const resteAmi = lot.length - 8
   return {
     learn: cards && cards.map(c => ({ ...c, say: [{ text: c.ar, lang: 'ar' }, fr(c.fr)] })),
-    quiz: questionsDe(0, 5),
+    quiz: suite(0, 5).map(toQ),
     pairs: sample(pairs, 5).map(p => ({ left: p.left, sub: p.leftAr, right: p.right, say: [{ text: p.leftAr, lang: 'ar' }] })),
-    gates: questionsDe(5, 3),
-    // L'ami : le reste du lot, ou une révision du début s'il n'en reste pas assez (4 questions).
-    boss: questionsDe(reste >= 4 ? 8 : 0, 4),
+    gates: suite(5, 3).map(toQ),
+    boss: suite(8, resteAmi >= 5 ? 5 : 4).map(toQ),
   }
 }
 
@@ -204,30 +186,23 @@ function surahLevel(ids) {
     return { prompt: `Combien de versets y a-t-il dans la sourate ${s.name} ?`, big: '🔢', say: [fr(`Combien de versets y a-t-il dans la sourate ${s.name} ?`)], info: `${s.name} a ${good} versets.`, choices: items.map(n => ({ text: String(n) })), answer: items.indexOf(good) }
   }
 
-  // On construit les questions une à une en écartant celles qui seraient identiques à une
-  // précédente (une sourate a peu de versets : « Quel verset vient juste après ? » pourrait
-  // revenir avec le même verset). En cas de manque, on reprend la dernière construite.
-  const vues = new Set()
-  const cle = q => `${q.prompt} | ${JSON.stringify(q.box)} | ${JSON.stringify(q.say)}`
-  const different = make => {
-    let q = make()
-    for (let i = 0; i < 20 && vues.has(cle(q)); i++) q = make()
-    vues.add(cle(q))
-    return q
-  }
+  // Versets tirés une seule fois pour tout le niveau : `any[0..4]` pour « Que veut dire ce verset ? »,
+  // `withNext[0..4]` pour « Quel verset vient juste après ? ». Chaque question a donc son propre verset.
+  // Il faut au moins 5 versets suivis d'un autre dans le niveau (les tests le vérifient).
   const withNext = shuffle(verses.filter(v => v.nextVerse))
   const any = shuffle(verses)
   const short = verses.filter(v => v.fr.length < 70)
-  const pool = surahs.length > 1 ? [any[2], any[4], any[5] || any[2]] : []
+  // Ordre des questions mélangé, pour que le titre ou le nombre de versets n'arrivent pas toujours en dernier.
   return {
     learn: surahs.flatMap(s => [
       { big: '📖', title: `Sourate ${s.name}`, ar: s.nameAr, fr: `« ${s.meaning} » · ${s.verses.length} versets. Écoute chaque verset et répète-le.${s.id === 1 ? '' : ' On commence toujours par « Bismillâhi r-Rahmâni r-Rahîm ».'}`, say: [fr(`Sourate ${s.name}. Écoute chaque verset et répète-le.`)] },
       ...verses.filter(v => v.s === s).map(v => ({ kicker: `${s.name} · verset ${v.n} sur ${s.verses.length}`, verse: v.ar, tr: v.tr, fr: v.fr, say: [audio(v)] })),
     ]),
-    quiz: [different(() => meaning(any[0])), different(() => meaning(any[1])), different(() => next(withNext[0])), different(() => next(withNext[1])), different(() => title(surahs[0]))],
+    quiz: shuffle([meaning(any[0]), meaning(any[1]), next(withNext[0]), next(withNext[1]), title(surahs[0])]),
     pairs: sample(short, 5).map(v => ({ left: v.tr, sub: v.ar, right: v.fr, say: [audio(v)] })),
-    gates: [different(() => next(withNext[2] || withNext[0])), different(() => (pool.length ? which(pool[0]) : meaning(any[2]))), different(() => next(withNext[3] || withNext[1]))],
-    boss: [different(() => meaning(any[3])), different(() => meaning(any[4])), different(() => next(withNext[4] || withNext[0])), different(() => count(surahs[surahs.length - 1]))],
+    // Porte du milieu : avec deux sourates, retrouver la sourate d'un verset ; avec une seule, son sens.
+    gates: [next(withNext[2]), surahs.length > 1 ? which(any[2]) : meaning(any[2]), next(withNext[3])],
+    boss: shuffle([meaning(any[3]), meaning(any[4]), next(withNext[4]), count(surahs[surahs.length - 1])]),
   }
 }
 
@@ -265,7 +240,7 @@ export const worlds = [
     id: 'islam', title: 'Le Jardin des Prophètes', subtitle: 'Islam', guide: 'hakim', guideName: 'Hakim', color: '#5BD45B', wall: '🌳', compassLang: 'ar',
     hello: 'As-salâmu ʿalaykum ! Je suis Hakim. Découvrons ensemble les mots du cœur.',
     levels: [
-      { title: 'Les mots du cœur', sticker: '🐜', map: flip(M[2]), build: () => qaLevel(content.islamQuestions, content.islamPairs, undefined, HEART_WORDS), boss: { emoji: '🐜', name: 'Mimi la petite fourmi', text: 'Je veux être polie avec tout le monde. Tu m\'apprends les beaux mots ?' } },
+      { title: 'Les mots du cœur', sticker: '🐜', map: flip(M[2]), build: () => qaLevel(content.islamQuestions, content.islamPairs), boss: { emoji: '🐜', name: 'Mimi la petite fourmi', text: 'Je veux être polie avec tout le monde. Tu m\'apprends les beaux mots ?' } },
       { title: 'Les 5 piliers', sticker: '🕊️', map: M[0], build: () => qaLevel(content.pillarsQuestions, content.pillarsPairs, content.pillarsCards), boss: { emoji: '🕊️', name: 'Salam la colombe', text: 'Je porte les 5 piliers sur mes ailes, mais je les ai mélangés. Tu m\'aides ?' } },
       { title: 'Sourate Al-Fâtiha', sticker: '🦋', map: M[4], build: () => surahLevel([1]), boss: { emoji: '🦋', name: 'Farah le papillon', text: 'Je voudrais bien connaître Al-Fâtiha. Tu m\'aides à la retenir ?' } },
       { title: 'Al-Ikhlâs et Al-Kawthar', sticker: '🐑', map: M[3], build: () => surahLevel([112, 108]), boss: { emoji: '🐑', name: 'Doudou l\'agneau', text: 'Deux petites sourates, et je les confonds encore. Tu me montres ?' } },

@@ -93,10 +93,26 @@ function levelProblems(d, where) {
   // support affiché (lettre cachée, « écoute ! »), c'est ce qui se dit — le vrai contenu de la question.
   const pose = q => q.box || (q.big && q.big !== '👂' && q.big !== '🔎' ? { image: q.big } : { dit: (q.say || []).map(l => l.text) })
   const cle = q => `${q.prompt} | ${JSON.stringify(pose(q))}`
-  for (const [nom, liste] of [['quiz', d.quiz], ['portes', d.gates]]) {
+  for (const [nom, liste] of [['quiz', d.quiz], ['portes', d.gates], ['ami', d.builder ? [] : d.boss]]) {
     const vues = new Set()
     const doubles = (liste || []).map(cle).filter(k => (vues.has(k) ? true : (vues.add(k), false)))
     if (doubles.length) out.push(`${where} : question en double dans ${nom} ${JSON.stringify(doubles)}`)
+  }
+  return out
+}
+
+// D'une épreuve à l'autre (quiz → portes → ami) : la même question ne revient pas.
+// `epreuves` : les épreuves à comparer, dans l'ordre du niveau.
+const cleEntre = q => `${q.prompt} | ${JSON.stringify(q.box || q.big || q.say)}`
+function repeatsAcross(epreuves, where) {
+  const out = []
+  const vues = new Map()
+  for (const [nom, liste] of epreuves) {
+    for (const q of liste) {
+      const k = cleEntre(q)
+      if (vues.has(k)) out.push(`${where} : « ${q.prompt} » posée dans ${vues.get(k)} puis dans ${nom}`)
+      else vues.set(k, nom)
+    }
   }
   return out
 }
@@ -113,11 +129,15 @@ function islamAnswerProblems(d, where, source) {
     const same = [...q.choices.map(c => c.text)].sort().join('|') === [...src.choices].sort().join('|')
     if (!same) out.push(`${where} : « ${q.prompt} » : les choix affichés ne sont pas ceux de content.json`)
   }
-  // Le quiz et les portes ne répètent jamais une question (l'ami peut réviser le même thème).
-  for (const [name, list] of [['quiz', d.quiz], ['portes', d.gates]]) {
+  // Aucune répétition à l'intérieur d'une épreuve.
+  for (const [name, list] of [['quiz', d.quiz], ['portes', d.gates], ['ami', d.boss]]) {
     const prompts = list.map(q => q.prompt)
     if (new Set(prompts).size !== prompts.length) out.push(`${where} : la même question deux fois dans ${name}`)
   }
+  // D'une épreuve à l'autre, dès que le thème a assez de questions : 8 pour quiz + portes,
+  // 12 pour quiz + portes + ami. En dessous, l'épreuve en manque révise le thème.
+  if (source.length >= 12) out.push(...repeatsAcross([['quiz', d.quiz], ['portes', d.gates], ['ami', d.boss]], where))
+  else if (source.length >= 8) out.push(...repeatsAcross([['quiz', d.quiz], ['portes', d.gates]], where))
   return out
 }
 
@@ -157,6 +177,8 @@ for (const w of worlds) {
           const d = lvl.build()
           levelProblems(d, `${w.id} niveau ${i + 1}`).forEach(p => problems.add(p))
           if (source) islamAnswerProblems(d, `${w.id} niveau ${i + 1}`, source).forEach(p => problems.add(p))
+          // Sourates : chaque question a son propre verset, d'une épreuve à l'autre aussi.
+          if (w.id === 'islam' && !source) repeatsAcross([['quiz', d.quiz], ['portes', d.gates], ['ami', d.boss]], `${w.id} niveau ${i + 1}`).forEach(p => problems.add(p))
         }
         expect([...problems].slice(0, 10)).toEqual([])
       })
