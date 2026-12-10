@@ -46,8 +46,27 @@ body {
     radial-gradient(ellipse 60% 85% at 80% 100%, #6ADB5E 0 99%, transparent 100%);
 }
 
-.topbar { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 6px; position: relative; z-index: 2; }
-.brand { flex: 1; font-weight: 800; font-size: clamp(1.1rem, 3.5vw, 1.7rem); color: #fff; text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); letter-spacing: .5px; }
+/* Bandeau du haut, d'inspiration marocaine : rouge → vert, motif de zellige (étoile à 8 branches
+   dessinée en SVG dans la page même : aucun fichier extérieur), liseré or. */
+.topbar-band {
+  position: relative; z-index: 3;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='1.5'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(90deg, #C1272D 0%, #A3202B 42%, #0E6B3A 58%, #006233 100%);
+  border-bottom: 5px solid #D9A93A;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.topbar { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.topbar-emblem { width: 68px; height: 68px; flex: none; filter: drop-shadow(0 3px 0 rgba(43, 33, 64, .45)); }
+.brand-block { flex: 1; min-width: 0; }
+.brand-sub { font-weight: 800; font-size: .95rem; color: #FFE9A8; text-shadow: 0 2px 0 var(--ink); letter-spacing: .3px; }
+@media (max-width: 480px) {
+  .topbar-emblem { width: 44px; height: 44px; }
+  .brand-sub { display: none; }
+  /* Pendant le jeu, le bouton Accueil prend la place de l'emblème : le titre garde de la place. */
+  .avec-accueil .topbar-emblem { display: none; }
+}
+.brand { font-weight: 800; font-size: clamp(1.1rem, 3.5vw, 1.7rem); color: #fff; text-shadow: 0 3px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); letter-spacing: .5px; }
 .score-pill { background: #fff; border: 4px solid var(--ink); border-radius: 999px; padding: 2px 16px; font-weight: 800; font-size: 1.25rem; box-shadow: 0 4px 0 var(--ink); font-variant-numeric: tabular-nums; }
 .game { position: relative; z-index: 2; max-width: 900px; width: 100%; }
 .title { text-align: center; font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 10px 0 18px; text-wrap: balance; }
@@ -152,6 +171,38 @@ body {
 .dpad .btn-toon { padding: 0; font-size: 1.6rem; }
 .dpad .up { grid-column: 2; grid-row: 1; } .dpad .left { grid-column: 1; grid-row: 2; }
 .dpad .down { grid-column: 2; grid-row: 2; } .dpad .right { grid-column: 3; grid-row: 2; }
+
+/* « Installer l'application » : bandeau de l'accueil et fiche de l'espace parent. */
+.install.banner { background: #E9F5EF; border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: 14px 16px; }
+.install.parent { border-top: 3px dashed #b9b3cf; padding-top: 16px; }
+.install-head { display: flex; gap: 14px; align-items: flex-start; }
+.install-icon { width: 56px; height: 56px; border-radius: 14px; border: 3px solid var(--ink); flex: none; }
+.install-text { flex: 1; min-width: 0; }
+.install-title { font-size: 1.15rem; font-weight: 800; margin: 0 0 2px; }
+.install-sub { margin: 0 0 8px; }
+.install-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.install-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+.install-col { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 14px; }
+.install-os { font-size: 1.05rem; font-weight: 800; margin: 0 0 6px; }
+.install-os small { font-weight: 600; opacity: .75; }
+.install-col ol { padding-left: 1.25rem; margin-bottom: 10px; }
+.install-col li { margin-bottom: 4px; }
+/* Aperçu de l'écran d'accueil du téléphone : icône carrée arrondie (iPhone) ou ronde (Android). */
+.home-preview { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; border-radius: 16px; background: linear-gradient(135deg, #34407a, #7b5ea7); color: #fff; font-size: .85rem; font-weight: 700; }
+.home-preview img { width: 64px; height: 64px; }
+.home-preview.ios img { border-radius: 22%; }
+.home-preview.android img { border-radius: 50%; }
+.install-note { grid-column: 1 / -1; margin: 0; font-size: .95rem; }
+
+/* Pied de page : liserés rouge et vert, comme le bandeau du haut. */
+.site-footer {
+  position: relative; /* sinon le ciel, placé au-dessus, cache le liseré rouge */
+  background: #fff; border-top: 5px solid #006233; box-shadow: 0 -5px 0 #C1272D;
+  text-align: center; color: #4a4458; font-size: .95rem; line-height: 1.5;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.site-footer p { margin: 0 0 2px; }
+.site-footer-tag { font-size: .9rem; opacity: .85; }
 
 .overlay { position: fixed; inset: 0; background: rgba(43, 33, 64, .55); display: grid; place-items: center; padding: 14px; z-index: 20; overflow: auto; }
 .overlay .panel { width: 100%; max-width: 640px; animation: pop .25s; }

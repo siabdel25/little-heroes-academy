@@ -6,8 +6,11 @@ import MatchGame from './components/MatchGame.vue'
 import MazeGame from './components/MazeGame.vue'
 import LearnCards from './components/LearnCards.vue'
 import WordBuilder from './components/WordBuilder.vue'
+import Emblem from './components/Emblem.vue'
+import InstallHelp from './components/InstallHelp.vue'
 import { worlds } from './levels.js'
 import { save, resetSave } from './store.js'
+import { install } from './install.js'
 import { sfx, speak, stopSpeaking } from './audio.js'
 
 // ---------- Navigation ----------
@@ -99,15 +102,23 @@ function doReset() { resetSave(); parent.open = false }
   <div class="sky">
     <div class="cloud c1"></div><div class="cloud c2"></div><div class="hills"></div>
 
-    <header class="topbar container">
-      <button v-if="view !== 'home'" class="btn-toon btn-round yellow" aria-label="Accueil" @click="goHome">🏠</button>
-      <div class="brand">Little Heroes Academy</div>
-      <div class="score-pill" aria-label="Points">⭐ {{ save.points }}</div>
+    <!-- Bandeau d'inspiration marocaine : rouge et vert, motif de zellige, emblème aux deux lionceaux. -->
+    <header class="topbar-band" :class="{ 'avec-accueil': view !== 'home' }">
+      <div class="topbar container">
+        <button v-if="view !== 'home'" class="btn-toon btn-round yellow" aria-label="Accueil" @click="goHome">🏠</button>
+        <Emblem class="topbar-emblem" />
+        <div class="brand-block">
+          <div class="brand">Little Heroes Academy</div>
+          <div class="brand-sub">Arabe · Anglais · Islam</div>
+        </div>
+        <div class="score-pill" aria-label="Points">⭐ {{ save.points }}</div>
+      </div>
     </header>
 
     <main class="container game">
       <!-- ACCUEIL -->
       <section v-if="view === 'home'">
+        <InstallHelp v-if="!install.installed && !save.installLater" mode="banner" class="mt-3" />
         <h1 class="title">Choisis ton monde !</h1>
         <div class="row g-4 justify-content-center">
           <div v-for="w in worlds" :key="w.id" class="col-12 col-md-4">
@@ -231,9 +242,18 @@ function doReset() { resetSave(); parent.open = false }
             <button class="btn-toon orange me-2" @click="doReset">Oui, effacer</button>
             <button class="btn-toon" @click="parent.confirm = false">Non</button>
           </div>
+          <!-- Marche à suivre complète, même si le bandeau de l'accueil a été écarté (« Plus tard »). -->
+          <InstallHelp mode="parent" class="mt-4" />
         </div>
         <div class="text-end mt-3"><button class="btn-toon small" @click="parent.open = false">Fermer</button></div>
       </div>
     </div>
   </div>
+
+  <!-- Pied de page. Pas de lien cliquable : l'enfant ne doit pas pouvoir quitter le jeu. -->
+  <footer class="site-footer">
+    <p>© 2026 DimAtlas Digital Solutions · dimatlas.com</p>
+    <p>Auteur : NACIME &amp; LILA</p>
+    <p class="site-footer-tag">Little Heroes Academy · Arabe, anglais, islam — sans publicité, respectueux de ta vie privée</p>
+  </footer>
 </template>

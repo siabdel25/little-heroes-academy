@@ -25,7 +25,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         background_color: '#59C9FF',
-        theme_color: '#59C9FF',
+        // Barre du téléphone aux couleurs du bandeau (rouge marocain).
+        theme_color: '#C1272D',
         categories: ['education', 'kids', 'games'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
