@@ -1,0 +1,14 @@
+# Ce qui ne doit pas entrer dans l'image (plus légère, construction plus rapide).
+node_modules
+dist
+.git
+.github
+test-results
+playwright-report
+docs
+*.log
+.DS_Store
+npm-debug.log*
+
+# Réglages locaux du VPS (ex. HEROES_PORT), jamais dans Git ni dans l'image.
+.env

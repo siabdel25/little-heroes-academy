@@ -19,8 +19,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
+  // Un petit serveur de fichiers pour `dist/`, avec les en-têtes d'un vrai serveur : c'est la seule
+  // façon de tester le service worker et le jeu hors-ligne en local (voir scripts/serve-dist.mjs).
   webServer: {
-    command: `npm run build && npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
+    command: `npm run build && node scripts/serve-dist.mjs ${PORT} 127.0.0.1`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

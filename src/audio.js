@@ -38,47 +38,42 @@ export const sfx = {
 }
 
 // ---------- Voix ----------
-// 1) voix de la page Claude si elle est proposée, 2) sinon Web Speech API du navigateur.
-let claudeTts = null
-function initClaudeTts() {
-  try {
-    const p = window.claude && window.claude.use && window.claude.use('tts')
-    if (p && p.then) p.then(t => { if (t) claudeTts = t }).catch(() => {})
-  } catch (e) { /* pas de voix Claude ici */ }
-}
-initClaudeTts()
-window.addEventListener('load', initClaudeTts)
-
+// Voix de synthèse du navigateur (Web Speech API). Sans voix sur l'appareil, le texte reste affiché.
 const LOCALES = { fr: 'fr-FR', ar: 'ar-SA', en: 'en-GB' }
 
-function webSpeech(lines) {
+// `encoreVoulu()` dit si cette lecture est toujours demandée : pendant l'attente des voix,
+// l'enfant a pu répondre, et une autre voix a remplacé celle-ci.
+function webSpeech(lines, encoreVoulu) {
   return new Promise(resolve => {
     const s = window.speechSynthesis
     if (!s) return resolve()
-    const voices = s.getVoices()
-    lines.forEach((l, i) => {
-      const u = new SpeechSynthesisUtterance(l.text)
-      u.lang = LOCALES[l.lang] || 'fr-FR'
-      const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.lang))
-      if (v) u.voice = v
-      u.rate = l.quran ? 0.7 : l.lang === 'fr' ? 0.95 : 0.8
-      if (i === lines.length - 1) { u.onend = resolve; u.onerror = resolve }
-      s.speak(u)
-    })
+    // Certains navigateurs (Chrome sur Android) chargent les voix progressivement :
+    // on attend un court instant si la liste est vide, sans bloquer le jeu.
+    let voices = s.getVoices()
+    const start = () => {
+      if (!encoreVoulu()) return resolve()
+      voices = s.getVoices()
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.text)
+        u.lang = LOCALES[l.lang] || 'fr-FR'
+        const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.lang))
+        if (v) u.voice = v
+        u.rate = l.quran ? 0.7 : l.lang === 'fr' ? 0.95 : 0.8
+        if (i === lines.length - 1) { u.onend = resolve; u.onerror = resolve }
+        s.speak(u)
+      })
+    }
+    if (voices.length || !s.addEventListener) return start()
+    let done = false
+    const go = () => { if (!done) { done = true; start() } }
+    s.addEventListener('voiceschanged', go, { once: true })
+    setTimeout(go, 800)
   })
 }
 
-async function tts(lines) {
-  if (claudeTts) {
-    try {
-      await claudeTts.speak(lines.map(l => ({ text: l.text, language: l.lang, rate: l.quran ? 0.75 : l.lang === 'fr' ? 1 : 0.85 })))
-      return
-    } catch (e) {
-      if (e && e.code === 'not_granted') claudeTts = null
-      else return
-    }
-  }
-  try { await webSpeech(lines) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
+// Résout toujours (jamais de rejet) : une voix absente ne doit pas bloquer le jeu.
+async function tts(lines, encoreVoulu) {
+  try { await webSpeech(lines, encoreVoulu) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
 }
 
 // Fichiers audio (récitation des versets) : audio/SSSVVV.mp3. Absent → on retient et on n'insiste pas.
@@ -102,7 +97,6 @@ export function stopSpeaking() {
   token++
   try { current && current.pause() } catch (e) { /* ignore */ }
   current = null
-  try { claudeTts && claudeTts.stop() } catch (e) { /* ignore */ }
   try { window.speechSynthesis && window.speechSynthesis.cancel() } catch (e) { /* ignore */ }
 }
 
@@ -116,17 +110,27 @@ export async function speak(lines) {
   if (!Array.isArray(lines)) lines = [lines]
   lines = lines.filter(l => l && l.text)
   if (!save.voice || !lines.length) return
+  // Chaque nouvelle demande remplace la précédente : la consigne de la question précédente
+  // ne doit jamais être lue après la révélation de la bonne réponse.
   stopSpeaking()
   const my = token
   let batch = []
-  const flush = async () => { if (batch.length) { const b = batch; batch = []; await tts(b) } }
+  const cdn = () => my === token
+  // `flush` s'interrompt dès qu'une autre voix est demandée (réponse, bouton, changement d'écran).
+  const flush = async () => {
+    if (!batch.length || !cdn()) return
+    const b = batch
+    batch = []
+    await tts(b, cdn)
+  }
   for (const l of lines) {
+    if (!cdn()) return
     if (!l.file) { batch.push(l); continue }
     await flush()
-    if (my !== token) return
+    if (!cdn()) return
     const played = await playFile(l.file)
-    if (my !== token) return
+    if (!cdn()) return
     if (!played && (!l.quran || save.verseVoice)) batch.push(l)
   }
-  if (my === token) await flush()
+  await flush()
 }

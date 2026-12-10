@@ -127,7 +127,7 @@ function doReset() { resetSave(); parent.open = false }
           </div>
         </div>
         <div class="text-center mt-3">
-          <button class="btn-toon small" @click="openParent">👨‍👩‍👧 Espace parent</button>
+          <button class="btn-toon" @click="openParent">👨‍👩‍👧 Espace parent</button>
         </div>
       </section>
 
@@ -154,8 +154,13 @@ function doReset() { resetSave(); parent.open = false }
       <!-- ÉPREUVES -->
       <section v-else-if="view === 'play'">
         <div class="stage-bar">
-          <span v-for="(s, i) in STAGES" :key="i" class="stage-pill" :class="{ on: i === stage, done: i < stage }">{{ s.icon }}<span class="d-none d-sm-inline"> {{ s.name }}</span></span>
-          <span class="stage-pill run">+{{ run.points }} <span v-if="run.streak >= 2">🔥{{ run.streak }}</span></span>
+          <!-- Sur un téléphone, on garde le nom de l'étape en cours (sans lui, l'enfant ne sait pas où il en
+               est) ; les autres gardent leur icône. Sur tablette et ordinateur, tous les noms s'affichent. -->
+          <span v-for="(s, i) in STAGES" :key="i" class="stage-pill" :class="{ on: i === stage, done: i < stage }">
+            <span aria-hidden="true">{{ s.icon }}</span><span class="stage-name" :class="{ 'non-courante': i !== stage }">{{ s.name }}</span>
+            <span class="visually-hidden">{{ i < stage ? ' (terminée)' : i === stage ? ' (en cours)' : '' }}</span>
+          </span>
+          <span class="stage-pill run">🎯 {{ run.points }} <span v-if="run.streak >= 2">🔥{{ run.streak }}</span></span>
         </div>
         <div class="panel">
           <LearnCards v-if="stageType === 'learn'" :cards="data.learn" @done="stageDone" />

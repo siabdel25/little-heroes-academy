@@ -22,11 +22,15 @@ function question(base, good, pool, toChoice) {
 
 // ---------- Monde 1 : lettres arabes ----------
 const L = content.letters
-const letterQuiz = (l, pool) => Math.random() < 0.5
-  ? question({ prompt: 'Quelle est cette lettre ?', big: l.ar, bigAr: true, say: [fr('Quelle est cette lettre ?')], after: [{ text: l.say, lang: 'ar' }] },
-      l, pool, x => ({ text: x.name }))
-  : question({ prompt: 'Écoute bien ! Quelle lettre entends-tu ?', big: '👂', say: [fr('Écoute bien ! Quelle lettre entends-tu ?'), { text: l.say, lang: 'ar' }], info: `C'est la lettre ${l.name}.` },
-      l, pool, x => ({ big: x.ar, ar: true }))
+
+// Quiz : une seule sorte de question, montrer la lettre et choisir son nom. La question « écoute »
+// est réservée aux portes et à l'ami : elle ferait deux fois la même consigne dans le quiz
+// (il n'y a que 3 ou 4 lettres différentes par niveau).
+const letterQuiz = (l, pool) => question({ prompt: 'Quelle est cette lettre ?', big: l.ar, bigAr: true, say: [fr('Quelle est cette lettre ?')], after: [{ text: l.say, lang: 'ar' }] },
+  l, pool, x => ({ text: x.name }))
+
+const letterListen = (l, pool) => question({ prompt: 'Écoute bien ! Quelle lettre entends-tu ?', big: '👂', say: [fr('Écoute bien ! Quelle lettre entends-tu ?'), { text: l.say, lang: 'ar' }], info: `C'est la lettre ${l.name}.` },
+  l, pool, x => ({ big: x.ar, ar: true }))
 
 const letterGate = (l, pool) => question(
   { prompt: `Quel mot commence par la lettre ${l.name} ?`, big: l.ar, bigAr: true, say: [fr('Quel mot commence par la lettre'), { text: l.say, lang: 'ar' }], info: `${l.word.ar} (${l.word.tr}) veut dire « ${l.word.fr} ».` },
@@ -42,7 +46,8 @@ function arabicLevel(from, to) {
     quiz: sample(set, 5).map(l => letterQuiz(l, set)),
     pairs: sample(set, 5).map(l => ({ left: l.ar, leftAr: true, right: l.name, say: [{ text: l.say, lang: 'ar' }] })),
     gates: sample(set, 3).map(l => letterGate(l, set)),
-    boss: sample(set, 4).map(l => letterBoss(l, set)),
+    // L'ami à aider : 4 questions (le quiz en a déjà posé 5 sur les mêmes lettres).
+    boss: sample(set, 4).map((l, i) => (i === 0 ? letterListen(l, set) : letterBoss(l, set))),
   }
 }
 
@@ -61,7 +66,8 @@ function readingLevel(from, to) {
   const g = shuffle(words)
   return {
     learn: words.map(w => ({ big: w.emoji, word: w.vow, letters: w.letters, tr: w.tr, fr: `${w.fr.charAt(0).toUpperCase()}${w.fr.slice(1)}. Ce mot commence par la lettre ${w.first.name}.`, say: [ar(w), fr(w.fr)] })),
-    quiz: [read(q[0]), hear(q[1]), join(q[2]), read(q[3]), hear(q[4])],
+    // Une seule écoute dans le quiz : chaque question du quiz est différente des autres.
+    quiz: [read(q[0]), hear(q[1]), join(q[2]), read(q[3]), join(q[4])],
     pairs: sample(words, 5).map(w => ({ left: w.vow, leftAr: true, right: `${w.emoji} ${w.fr}`, say: [ar(w)] })),
     gates: [join(g[0]), read(g[1]), join(g[2])],
     builder: sample(words, 4),
@@ -69,6 +75,19 @@ function readingLevel(from, to) {
 }
 
 // ---------- Monde 2 : anglais ----------
+// Répartit les mots d'un niveau entre le quiz (5), les portes (3) et l'ami (4), chaque épreuve
+// recevant des mots différents : « Where is the dog? » ne revient pas sur la même carte.
+function repartir(list, counts) {
+  const tirage = shuffle(list)
+  let debut = 0
+  return counts.map(n => {
+    const part = tirage.slice(debut, debut + n)
+    debut += n
+    // Liste trop courte pour tout distinguer : on reprend des mots déjà servis (jamais vides).
+    return part.length === n ? part : sample(list, n)
+  })
+}
+
 // Niveaux de vocabulaire : `list` = mots { en, fr, emoji }, `gate` = consigne en anglais pour la carte.
 function englishLevel(list, gate) {
   const en = w => [{ text: w.en, lang: 'en' }]
@@ -78,11 +97,14 @@ function englishLevel(list, gate) {
     w, list, x => ({ big: x.emoji }))
   const where = w => question({ prompt: gate(w), big: '🔎', say: [{ text: gate(w), lang: 'en' }], info: `« ${w.en} » veut dire ${w.fr}.` },
     w, list, x => ({ big: x.emoji }))
+  // Chaque épreuve a ses propres mots (voir `repartir`) : deux questions ne sont jamais identiques.
+  const [quizWords, gateWords, bossWords] = repartir(list, [5, 3, 4])
+  const sorts = [name, listen, name, listen, name]
   return {
-    quiz: sample(list, 5).map((w, i) => (i % 2 ? listen(w) : name(w))),
+    quiz: quizWords.map((w, i) => sorts[i](w)),
     pairs: sample(list, 5).map(w => ({ left: w.emoji, right: w.en, say: en(w) })),
-    gates: sample(list, 3).map(where),
-    boss: sample(list, 4).map(name),
+    gates: gateWords.map(where),
+    boss: bossWords.map(name),
   }
 }
 
@@ -96,12 +118,13 @@ function phraseLevel() {
     p, P, x => ({ text: x.en }))
   const listen = p => question({ prompt: 'Écoute Leo ! Que dit-il ?', big: '👂', say: [fr('Écoute Leo ! Que dit-il ?'), ...en(p)], info: `Leo a dit : « ${p.en} »` },
     p, P, x => ({ text: x.fr }))
+  const [quizWords, gateWords, bossWords] = repartir(P, [5, 3, 4])
   return {
     learn: P.map(p => ({ big: p.emoji, title: p.en, fr: p.fr, say: en(p) })),
-    quiz: sample(P, 5).map((p, i) => (i % 2 ? say(p) : meaning(p))),
+    quiz: quizWords.map((p, i) => (i % 2 ? say(p) : meaning(p))),
     pairs: sample(P, 5).map(p => ({ left: p.en, right: `${p.emoji} ${p.fr}`, say: en(p) })),
-    gates: sample(P, 3).map(listen),
-    boss: sample(P, 4).map(say),
+    gates: gateWords.map(listen),
+    boss: bossWords.map(say),
   }
 }
 
@@ -117,13 +140,22 @@ function qaLevel(questions, pairs, cards) {
       choices: items.map(c => ({ text: c })), answer: items.indexOf(good),
     }
   }
-  const qs = shuffle(questions)
+  // Un seul tirage pour tout le niveau : 5 (quiz), puis 3 (portes), puis 4 ou 5 (ami), chaque
+  // épreuve ayant ses propres questions. Si le thème n'en a pas assez (moins de 8 pour les portes,
+  // moins de 12 pour l'ami), l'épreuve en manque refait un tirage au hasard dans tout le thème
+  // (révision) : jamais la même série dans le même ordre.
+  const lot = shuffle(questions)
+  const suite = (debut, n) => {
+    const part = lot.slice(debut, debut + n)
+    return part.length === n ? part : sample(questions, n)
+  }
+  const resteAmi = lot.length - 8
   return {
     learn: cards && cards.map(c => ({ ...c, say: [{ text: c.ar, lang: 'ar' }, fr(c.fr)] })),
-    quiz: qs.slice(0, 5).map(toQ),
+    quiz: suite(0, 5).map(toQ),
     pairs: sample(pairs, 5).map(p => ({ left: p.left, sub: p.leftAr, right: p.right, say: [{ text: p.leftAr, lang: 'ar' }] })),
-    gates: qs.slice(5, 8).map(toQ),
-    boss: sample(questions, 4).map(toQ),
+    gates: suite(5, 3).map(toQ),
+    boss: suite(8, resteAmi >= 5 ? 5 : 4).map(toQ),
   }
 }
 
@@ -154,9 +186,13 @@ function surahLevel(ids) {
     return { prompt: `Combien de versets y a-t-il dans la sourate ${s.name} ?`, big: '🔢', say: [fr(`Combien de versets y a-t-il dans la sourate ${s.name} ?`)], info: `${s.name} a ${good} versets.`, choices: items.map(n => ({ text: String(n) })), answer: items.indexOf(good) }
   }
 
+  // Versets tirés une seule fois pour tout le niveau : `any[0..4]` pour « Que veut dire ce verset ? »,
+  // `withNext[0..4]` pour « Quel verset vient juste après ? ». Chaque question a donc son propre verset.
+  // Il faut au moins 5 versets suivis d'un autre dans le niveau (les tests le vérifient).
   const withNext = shuffle(verses.filter(v => v.nextVerse))
   const any = shuffle(verses)
   const short = verses.filter(v => v.fr.length < 70)
+  // Ordre des questions mélangé, pour que le titre ou le nombre de versets n'arrivent pas toujours en dernier.
   return {
     learn: surahs.flatMap(s => [
       { big: '📖', title: `Sourate ${s.name}`, ar: s.nameAr, fr: `« ${s.meaning} » · ${s.verses.length} versets. Écoute chaque verset et répète-le.${s.id === 1 ? '' : ' On commence toujours par « Bismillâhi r-Rahmâni r-Rahîm ».'}`, say: [fr(`Sourate ${s.name}. Écoute chaque verset et répète-le.`)] },
@@ -164,8 +200,9 @@ function surahLevel(ids) {
     ]),
     quiz: shuffle([meaning(any[0]), meaning(any[1]), next(withNext[0]), next(withNext[1]), title(surahs[0])]),
     pairs: sample(short, 5).map(v => ({ left: v.tr, sub: v.ar, right: v.fr, say: [audio(v)] })),
+    // Porte du milieu : avec deux sourates, retrouver la sourate d'un verset ; avec une seule, son sens.
     gates: [next(withNext[2]), surahs.length > 1 ? which(any[2]) : meaning(any[2]), next(withNext[3])],
-    boss: shuffle([meaning(any[3]), meaning(any[4]), next(withNext[4] || withNext[0]), count(surahs[surahs.length - 1])]),
+    boss: shuffle([meaning(any[3]), meaning(any[4]), next(withNext[4]), count(surahs[surahs.length - 1])]),
   }
 }
 

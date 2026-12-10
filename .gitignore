@@ -4,3 +4,6 @@ dist/
 test-results/
 playwright-report/
 .DS_Store
+
+# Réglages locaux du VPS (ex. HEROES_PORT), jamais dans Git ni dans l'image.
+.env

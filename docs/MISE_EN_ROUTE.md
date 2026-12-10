@@ -1,6 +1,6 @@
 # Guide de mise en route — Little Heroes Academy
 
-Ce guide t'amène de zéro à « le jeu tourne, je l'ai essayé, je sais quoi faire ensuite ». Il correspond à la section A de `TODO.md`.
+Ce guide t'amène de zéro à « le jeu tourne, je l'ai essayé, je sais quoi faire ensuite ». Il correspond à la section A de `TODO.md` (dans ce dossier `docs/`).
 
 ## 1. Ce qu'il te faut
 
@@ -74,8 +74,9 @@ Un problème = une ligne : où, quoi, sur quel appareil.
 Le son et la voix arabe ne se vérifient que sur un vrai appareil (un assistant ne peut pas les écouter).
 
 1. Branche la tablette sur le même réseau Wi-Fi que l'ordinateur.
-2. Lance `npm run dev -- --host` et ouvre sur la tablette l'adresse « Network » affichée (du type `http://192.168.x.x:5173`).
-3. Ou bien fais `npm run build`, puis glisse `dist/` sur https://app.netlify.com/drop pour obtenir un lien.
+2. Le plus simple : `npm run docker:build` puis `docker run -d --name little-heroes -p 8080:8080 little-heroes-academy` et ouvre sur la tablette `http://ADRESSE-DE-L-ORDINATEUR:8080`. Le jeu s'y installe et fonctionne sans réseau (voir « Installer sur la tablette » dans le README).
+3. Pour développer : `npm run dev -- --host` et l'adresse « Network » affichée (du type `http://192.168.x.x:5173`).
+4. Ou fais `npm run build`, puis glisse `dist/` sur https://app.netlify.com/drop pour obtenir un lien.
 
 À tester :
 
@@ -130,3 +131,4 @@ Le détail est dans `TODO.md` ; la vue d'ensemble est dans `ROADMAP.md`.
 - [ ] Espace parent testé
 - [ ] Problèmes notés dans « Retours des essais »
 - [ ] Essai sur tablette (son, voix arabe, boutons, portrait/paysage)
+- [ ] Jeu installé sur l'écran d'accueil, relancé sans réseau

@@ -1,0 +1,18 @@
+# Lancer le jeu :  docker compose up -d --build   puis http://localhost:8080
+# Depuis la tablette : http://ADRESSE-DE-L-ORDINATEUR:8080 (même réseau Wi-Fi).
+services:
+  jeu:
+    build: .
+    image: little-heroes-academy:latest
+    container_name: little-heroes
+    # 8080 de l'ordinateur → 8080 dans le conteneur. Changez le premier chiffre si le port est pris.
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true

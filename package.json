@@ -1,16 +1,28 @@
 {
   "name": "little-heroes-academy",
-  "version": "1.0.0",
-  "description": "",
+  "version": "0.4.0",
+  "description": "Jeu éducatif (arabe, anglais, islam) pour enfants de 6 à 10 ans, installable et hors-ligne.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "serve": "node scripts/serve-dist.mjs",
     "test": "vitest run && playwright test",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:docker": "node scripts/test-docker.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "docker:build": "docker build -t little-heroes-academy .",
+    "docker:run": "docker run -d --name little-heroes -p 8080:8080 little-heroes-academy"
   },
-  "keywords": [],
+  "keywords": [
+    "jeu",
+    "enfants",
+    "arabe",
+    "anglais",
+    "islam",
+    "pwa"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -23,6 +35,7 @@
     "@playwright/test": "^1.65.0",
     "@vitejs/plugin-vue": "^6.0.10",
     "vite": "^8.3.7",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.0"
   },
   "private": true,

@@ -429,53 +429,6 @@
    ],
    "ar": "إن شاء الله",
    "info": "Cela veut dire : « Si Allah le veut »."
-  },
-  {
-   "q": "Combien y a-t-il de piliers de l'islam ?",
-   "choices": [
-    "5",
-    "3",
-    "7"
-   ],
-   "info": "L'attestation de foi, la prière, l'aumône, le jeûne du Ramadan et le pèlerinage."
-  },
-  {
-   "q": "Combien de prières fait-on chaque jour ?",
-   "choices": [
-    "5",
-    "2",
-    "4"
-   ],
-   "info": "Fajr, Dhouhr, ʿAsr, Maghrib et ʿIshâ’."
-  },
-  {
-   "q": "Pendant quel mois les musulmans jeûnent-ils ?",
-   "choices": [
-    "Ramadan",
-    "Chaʿbâne",
-    "Mouharram"
-   ],
-   "ar": "رمضان",
-   "info": "Pendant le Ramadan, les grands jeûnent du lever au coucher du soleil."
-  },
-  {
-   "q": "Quel est le livre sacré des musulmans ?",
-   "choices": [
-    "Le Coran",
-    "Le dictionnaire",
-    "Le journal"
-   ],
-   "ar": "القرآن",
-   "info": "La première sourate du Coran s'appelle Al-Fâtiha."
-  },
-  {
-   "q": "Tu donnes la moitié de ton goûter à un ami. Quelle belle valeur montres-tu ?",
-   "choices": [
-    "Le partage",
-    "La colère",
-    "La paresse"
-   ],
-   "info": "Partager fait plaisir aux autres… et à soi aussi !"
   }
  ],
  "islamPairs": [
@@ -834,6 +787,44 @@
  ],
  "pillarsQuestions": [
   {
+   "q": "Combien y a-t-il de piliers de l'islam ?",
+   "choices": [
+    "5",
+    "3",
+    "7"
+   ],
+   "info": "L'attestation de foi, la prière, l'aumône, le jeûne du Ramadan et le pèlerinage."
+  },
+  {
+   "q": "Combien de prières fait-on chaque jour ?",
+   "choices": [
+    "5",
+    "2",
+    "4"
+   ],
+   "info": "Fajr, Dhouhr, ʿAsr, Maghrib et ʿIshâ’."
+  },
+  {
+   "q": "Pendant quel mois les musulmans jeûnent-ils ?",
+   "choices": [
+    "Ramadan",
+    "Chaʿbâne",
+    "Mouharram"
+   ],
+   "ar": "رمضان",
+   "info": "Pendant le Ramadan, les grands jeûnent du lever au coucher du soleil."
+  },
+  {
+   "q": "Quel est le livre sacré des musulmans ?",
+   "choices": [
+    "Le Coran",
+    "Le dictionnaire",
+    "Le journal"
+   ],
+   "ar": "القرآن",
+   "info": "La première sourate du Coran s'appelle Al-Fâtiha."
+  },
+  {
    "q": "Quel est le premier pilier de l'islam ?",
    "choices": [
     "L'attestation de foi",
@@ -927,6 +918,15 @@
     "Vers la lune"
    ],
    "info": "La Kaaba se trouve à La Mecque. Cette direction s'appelle la qibla."
+  },
+  {
+   "q": "Tu donnes la moitié de ton goûter à un ami. Quelle belle valeur montres-tu ?",
+   "choices": [
+    "Le partage",
+    "La colère",
+    "La paresse"
+   ],
+   "info": "Partager fait plaisir aux autres… et à soi aussi !"
   }
  ],
  "surahs": [

@@ -1,0 +1,28 @@
+# Production sur un VPS (voir docs/DEPLOIEMENT.md).
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Différence avec docker-compose.yml (essai en local) : le port 8080 est lié à 127.0.0.1 seulement.
+# Seul le nginx du VPS, en https, peut joindre le conteneur : le jeu n'est jamais exposé en clair
+# sur Internet, et Docker ne peut pas contourner le pare-feu sur ce port.
+services:
+  jeu:
+    build: .
+    image: little-heroes-academy:latest
+    container_name: little-heroes
+    ports:
+      # Port sur le VPS : 8080 par défaut, ou HEROES_PORT=8097 s'il est déjà pris (voir docs/DEPLOIEMENT.md).
+      - "127.0.0.1:${HEROES_PORT:-8080}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
