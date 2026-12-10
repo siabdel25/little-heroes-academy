@@ -41,7 +41,9 @@ export const sfx = {
 // Voix de synthèse du navigateur (Web Speech API). Sans voix sur l'appareil, le texte reste affiché.
 const LOCALES = { fr: 'fr-FR', ar: 'ar-SA', en: 'en-GB' }
 
-function webSpeech(lines) {
+// `encoreVoulu()` dit si cette lecture est toujours demandée : pendant l'attente des voix,
+// l'enfant a pu répondre, et une autre voix a remplacé celle-ci.
+function webSpeech(lines, encoreVoulu) {
   return new Promise(resolve => {
     const s = window.speechSynthesis
     if (!s) return resolve()
@@ -49,6 +51,7 @@ function webSpeech(lines) {
     // on attend un court instant si la liste est vide, sans bloquer le jeu.
     let voices = s.getVoices()
     const start = () => {
+      if (!encoreVoulu()) return resolve()
       voices = s.getVoices()
       lines.forEach((l, i) => {
         const u = new SpeechSynthesisUtterance(l.text)
@@ -69,8 +72,8 @@ function webSpeech(lines) {
 }
 
 // Résout toujours (jamais de rejet) : une voix absente ne doit pas bloquer le jeu.
-async function tts(lines) {
-  try { await webSpeech(lines) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
+async function tts(lines, encoreVoulu) {
+  try { await webSpeech(lines, encoreVoulu) } catch (e) { /* pas de voix : le texte reste à l'écran */ }
 }
 
 // Fichiers audio (récitation des versets) : audio/SSSVVV.mp3. Absent → on retient et on n'insiste pas.
@@ -118,7 +121,7 @@ export async function speak(lines) {
     if (!batch.length || !cdn()) return
     const b = batch
     batch = []
-    await tts(b)
+    await tts(b, cdn)
   }
   for (const l of lines) {
     if (!cdn()) return
