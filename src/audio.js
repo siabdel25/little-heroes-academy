@@ -41,6 +41,34 @@ export const sfx = {
 // Voix de synthèse du navigateur (Web Speech API). Sans voix sur l'appareil, le texte reste affiché.
 const LOCALES = { fr: 'fr-FR', ar: 'ar-SA', en: 'en-GB' }
 
+// Première voix de la langue demandée ('ar', 'fr', 'en'). Les appareils écrivent « ar-SA », « ar_EG » ou « AR ».
+export function findVoice(voices, lang) {
+  return (voices || []).find(v => v && v.lang && v.lang.toLowerCase().startsWith(lang)) || null
+}
+
+/**
+ * Bilan des voix de l'appareil, pour l'espace parent (jamais montré à l'enfant).
+ * Résout toujours : { synth } dit si le navigateur sait lire à voix haute, puis une clé par langue.
+ * Les voix peuvent arriver après le chargement de la page (Android) : on attend un peu.
+ */
+export function voiceReport(waitMs = 1500) {
+  return new Promise(resolve => {
+    const s = typeof window !== 'undefined' && window.speechSynthesis
+    if (!s) return resolve({ synth: false, fr: false, ar: false, en: false })
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      let voices = []
+      try { voices = s.getVoices() } catch (e) { /* aucune voix lisible */ }
+      resolve({ synth: true, fr: !!findVoice(voices, 'fr'), ar: !!findVoice(voices, 'ar'), en: !!findVoice(voices, 'en') })
+    }
+    try { if (s.getVoices().length) return finish() } catch (e) { return finish() }
+    if (s.addEventListener) s.addEventListener('voiceschanged', finish, { once: true })
+    setTimeout(finish, waitMs)
+  })
+}
+
 // `encoreVoulu()` dit si cette lecture est toujours demandée : pendant l'attente des voix,
 // l'enfant a pu répondre, et une autre voix a remplacé celle-ci.
 function webSpeech(lines, encoreVoulu) {
@@ -56,7 +84,7 @@ function webSpeech(lines, encoreVoulu) {
       lines.forEach((l, i) => {
         const u = new SpeechSynthesisUtterance(l.text)
         u.lang = LOCALES[l.lang] || 'fr-FR'
-        const v = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(l.lang))
+        const v = findVoice(voices, l.lang)
         if (v) u.voice = v
         u.rate = l.quran ? 0.7 : l.lang === 'fr' ? 0.95 : 0.8
         if (i === lines.length - 1) { u.onend = resolve; u.onerror = resolve }
