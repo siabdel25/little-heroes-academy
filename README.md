@@ -128,7 +128,7 @@ src/
 
 ## Ce que contient le jeu
 
-- **Monde 1 – La Caverne des Lettres (arabe)** : 9 niveaux. Niveaux 1 à 5 : les 28 lettres. Niveaux 6 à 9 « Je lis des mots » : 28 mots entiers à décomposer en lettres, reconnaître à l'écoute et reconstruire lettre par lettre.
+- **Monde 1 – La Caverne des Lettres (arabe)** : 10 niveaux. Niveaux 1 à 5 : les 28 lettres. Niveau 6 « Les petites voyelles » : fatha, kasra, damma et soukoun (`shortVowels` dans `content.json`). Niveaux 7 à 10 « Je lis des mots » : 28 mots entiers à décomposer en lettres, reconnaître à l'écoute et reconstruire lettre par lettre.
 - **Monde 2 – L'Île des Mots (anglais)** : animaux, couleurs, nombres de 1 à 10, nourriture, petites phrases.
 - **Monde 3 – Le Jardin des Prophètes (islam)** : les mots du cœur, les 5 piliers, puis les sourates Al-Fâtiha, Al-Ikhlâs, Al-Kawthar, Al-Falaq et An-Nâs.
 - Chaque niveau = 4 épreuves : quiz (5 questions), association (5 paires), carte au trésor (3 portes) et ami à aider (4 questions, ou 5 quand le niveau a assez de contenu : islam et lecture de mots). Les niveaux avec des choses à retenir (sourates, piliers, phrases) commencent par une étape « J'apprends ».
@@ -159,7 +159,7 @@ npm test                        # tout : tests unitaires puis parcours dans le n
 npm run test:unit               # Vitest : 300 générations de chaque niveau + toutes les cartes
 npm run test:e2e                # Playwright : joue des niveaux entiers dans un vrai navigateur
 PW_CHANNEL=chrome npm run test:e2e     # avec le Chrome déjà installé (Chromium absent)
-E2E_ALL=1 PW_CHANNEL=chrome npm run test:e2e   # les 19 niveaux (environ 1 minute)
+E2E_ALL=1 PW_CHANNEL=chrome npm run test:e2e   # les 20 niveaux (environ 1 minute)
 PW_CHANNEL=chrome npm run test:docker  # image Docker : parcours dedans, hors-ligne, écrans étroits
 ```
 

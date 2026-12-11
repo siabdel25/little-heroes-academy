@@ -51,6 +51,46 @@ function arabicLevel(from, to) {
   }
 }
 
+// Voyelles courtes : fatha (a), kasra (i), damma (ou) sur une consonne, puis le soukoun (pas de voyelle).
+// Pour une syllabe, les 3 choix sont la même consonne avec les 3 voyelles : l'enfant doit écouter la voyelle.
+function vowelLevel() {
+  const V = content.shortVowels
+  const [fatha, kasra, damma, soukoun] = V.vowels
+  const syllables = V.consonants.flatMap(c => [fatha, kasra, damma].map(v => ({ ar: c.ar + v.mark, tr: c.tr + v.sound, c, v })))
+  const sameConsonant = s => syllables.filter(x => x.c === s.c)
+  const ar = text => ({ text, lang: 'ar' })
+  const soundOf = v => (v.sound ? `« ${v.sound} »` : 'pas de voyelle')
+
+  const listen = s => question({ prompt: 'Écoute ! Quelle syllabe entends-tu ?', big: '👂', say: [fr('Écoute ! Quelle syllabe entends-tu ?'), ar(s.ar)], info: `${s.ar} se lit « ${s.tr} » (${s.v.name}).` },
+    s, sameConsonant(s), x => ({ big: x.ar, ar: true }))
+  const read = s => question({ prompt: 'Comment se lit cette syllabe ?', big: s.ar, bigAr: true, say: [fr('Comment se lit cette syllabe ?')], after: [ar(s.ar)], info: `La ${s.v.name} donne le son « ${s.v.sound} ».` },
+    s, sameConsonant(s), x => ({ text: x.tr }))
+  const sign = (shown, v, prompt) => question({ prompt, big: shown, bigAr: true, say: [fr(prompt)], after: [ar(shown)], info: `C'est ${v === soukoun ? 'le' : 'la'} ${v.name} : ${v.where}.` },
+    v, V.vowels, x => ({ text: `${x.name} · ${soundOf(x)}` }))
+  // Syllabe fermée (soukoun) : « ab » ne se lit ni « aba » ni « abou ».
+  const closed = w => {
+    const variants = [w.tr, `${w.tr}a`, `${w.tr}ou`]
+    return question({ prompt: 'Comment se lit ce petit mot ?', big: w.ar, bigAr: true, say: [fr('Comment se lit ce petit mot ?')], after: [ar(w.ar)], info: `Le soukoun arrête le son : ${w.ar} se lit « ${w.tr} ».` },
+      variants[0], variants, x => ({ text: x }))
+  }
+
+  const [quizS, bossS, gateS] = repartir(syllables, [5, 2, 2])
+  const closedW = sample(V.closed, 3)
+  const ex = v => V.consonants.slice(0, 3).map(c => c.ar + v.mark).join(' · ')
+  const exTr = v => V.consonants.slice(0, 3).map(c => c.tr + v.sound).join(', ')
+  return {
+    learn: [
+      { big: '✨', title: 'Les petites voyelles', fr: 'En arabe, de petits signes au-dessus ou en dessous des lettres disent quel son faire.', say: [fr('En arabe, de petits signes au-dessus ou en dessous des lettres disent quel son faire.')] },
+      ...[fatha, kasra, damma].map(v => ({ title: `La ${v.name} · « ${v.sound} »`, word: ex(v), tr: exTr(v), fr: `La ${v.name}, c'est ${v.where}. Elle fait le son « ${v.sound} ».`, say: [fr(`La ${v.name} fait le son ${v.sound}.`), ...V.consonants.slice(0, 3).map(c => ar(c.ar + v.mark))] })),
+      { title: 'Le soukoun · on s\'arrête', word: V.closed.slice(0, 3).map(w => w.ar).join(' · '), tr: V.closed.slice(0, 3).map(w => w.tr).join(', '), fr: `Le soukoun, c'est ${soukoun.where}. La lettre n'a pas de voyelle : on s'arrête net.`, say: [fr('Le soukoun : la lettre n\'a pas de voyelle, on s\'arrête net.'), ...V.closed.slice(0, 3).map(w => ar(w.ar))] },
+    ],
+    quiz: quizS.map((s, i) => (i % 2 ? read(s) : listen(s))),
+    pairs: sample(syllables, 5).map(s => ({ left: s.ar, leftAr: true, right: s.tr, say: [ar(s.ar)] })),
+    gates: [...gateS.map(s => sign(s.ar, s.v, 'Quel petit signe vois-tu sur la lettre ?')), sign(closedW[0].ar, soukoun, 'Quel petit signe porte la dernière lettre ?')],
+    boss: shuffle([...bossS.map(listen), closed(closedW[1]), closed(closedW[2])]),
+  }
+}
+
 // Lecture de mots entiers : on décompose, on reconnaît, puis on reconstruit le mot.
 function readingLevel(from, to) {
   const words = L.slice(from, to).map(l => ({ ...l.word, letters: [...l.word.ar], first: l }))
@@ -219,6 +259,7 @@ export const worlds = [
       { title: 'Shîn → ʿAyn', sticker: '🐢', map: M[2], build: () => arabicLevel(12, 18), boss: { emoji: '🐢', name: 'Papi Tortue', text: 'Je suis lent, lent… Aide-moi à ranger mes lettres !' } },
       { title: 'Ghayn → Lâm', sticker: '🐝', map: flip(M[0]), build: () => arabicLevel(18, 23), boss: { emoji: '🐝', name: 'Bibi l\'abeille', text: 'Chaque fleur a sa lettre. Tu m\'aides à butiner ?' } },
       { title: 'Mîm → Yâ', sticker: '🐲', map: flip(M[1]), build: () => arabicLevel(23, 28), boss: { emoji: '🐲', name: 'Dodo le gentil dragon', text: 'Je garde le trésor des lettres, mais j\'ai tout mélangé. Au secours !' } },
+      { title: 'Les petites voyelles', sticker: '🐌', map: flip(M[3]), build: vowelLevel, boss: { emoji: '🐌', name: 'Lili l\'escargot', text: 'J\'avance tout doucement… et j\'ai perdu les petits signes de mes lettres ! Tu m\'aides à les lire ?' } },
       { title: 'Je lis des mots · 1', sticker: '🐿️', map: M[3], build: () => readingLevel(0, 7), boss: { emoji: '🐿️', name: 'Noisette l\'écureuil', text: 'Oh non ! Mes mots sont cassés en petits morceaux. Tu m\'aides à les recoller ?' } },
       { title: 'Je lis des mots · 2', sticker: '🦔', map: M[4], build: () => readingLevel(7, 14), boss: { emoji: '🦔', name: 'Piko le hérisson', text: 'Mes lettres se sont détachées en roulant. Tu les remets dans l\'ordre ?' } },
       { title: 'Je lis des mots · 3', sticker: '🐨', map: flip(M[2]), build: () => readingLevel(14, 21), boss: { emoji: '🐨', name: 'Koko le koala', text: 'Je me suis endormi et mes mots se sont mélangés. Tu m\'aides ?' } },

@@ -4,7 +4,7 @@ Les étapes sont dans l'ordre conseillé. Le détail des tâches est dans `TODO.
 
 ## État actuel — version 0.3 (faite)
 
-- 3 mondes jouables : arabe (9 niveaux), anglais (5), islam (5).
+- 3 mondes jouables : arabe (10 niveaux), anglais (5), islam (5).
 - Épreuves : quiz, association, carte au trésor, ami à aider, étape « J'apprends », reconstruction de mots arabes.
 - Points, étoiles, autocollants, sauvegarde locale, espace parent.
 - 5 sourates avec texte arabe de référence, translittération et sens.

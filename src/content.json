@@ -1190,5 +1190,93 @@
     }
    ]
   }
- ]
+ ],
+ "shortVowels": {
+  "vowels": [
+   {
+    "id": "fatha",
+    "name": "fatha",
+    "mark": "َ",
+    "sound": "a",
+    "where": "un petit trait au-dessus de la lettre",
+    "say": "فَتْحَة"
+   },
+   {
+    "id": "kasra",
+    "name": "kasra",
+    "mark": "ِ",
+    "sound": "i",
+    "where": "un petit trait en dessous de la lettre",
+    "say": "كَسْرَة"
+   },
+   {
+    "id": "damma",
+    "name": "damma",
+    "mark": "ُ",
+    "sound": "ou",
+    "where": "une petite boucle au-dessus de la lettre",
+    "say": "ضَمَّة"
+   },
+   {
+    "id": "soukoun",
+    "name": "soukoun",
+    "mark": "ْ",
+    "sound": "",
+    "where": "un petit rond au-dessus de la lettre",
+    "say": "سُكُون"
+   }
+  ],
+  "consonants": [
+   {
+    "ar": "ب",
+    "tr": "b"
+   },
+   {
+    "ar": "ت",
+    "tr": "t"
+   },
+   {
+    "ar": "م",
+    "tr": "m"
+   },
+   {
+    "ar": "ن",
+    "tr": "n"
+   },
+   {
+    "ar": "د",
+    "tr": "d"
+   },
+   {
+    "ar": "ل",
+    "tr": "l"
+   }
+  ],
+  "closed": [
+   {
+    "ar": "أَبْ",
+    "tr": "ab"
+   },
+   {
+    "ar": "أُمْ",
+    "tr": "oum"
+   },
+   {
+    "ar": "مِنْ",
+    "tr": "min"
+   },
+   {
+    "ar": "لَمْ",
+    "tr": "lam"
+   },
+   {
+    "ar": "عَنْ",
+    "tr": "ʿan"
+   },
+   {
+    "ar": "إِنْ",
+    "tr": "in"
+   }
+  ]
+ }
 }
