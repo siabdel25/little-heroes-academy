@@ -5,10 +5,10 @@ Les règles du projet sont dans `CLAUDE.md`, les tâches dans `docs/TODO.md`.
 
 ## Où en est le jeu
 
-- **Version 0.4** : 3 mondes (arabe, anglais, islam), 19 niveaux, installable sur tablette et jouable sans réseau (PWA).
+- **Version 0.4** : 3 mondes (arabe, anglais, islam), 20 niveaux, installable sur tablette et jouable sans réseau (PWA).
 - **Code** : https://github.com/siabdel25/little-heroes-academy (public), branche `main`.
 - **En ligne** : https://heroes.dimatlas.com (https Let's Encrypt, renouvelé automatiquement).
-- **Tests** : `npm test` (143 tests unitaires + parcours Playwright), `E2E_ALL=1` pour les 19 niveaux,
+- **Tests** : `npm test` (159 tests unitaires + parcours Playwright), `E2E_ALL=1` pour les 20 niveaux,
   `PW_CHANNEL=chrome npm run test:docker` pour l'image Docker complète. Tout passe sur `main`.
 
 ## Dernières modifications (deuxième revue du code)

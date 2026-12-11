@@ -52,7 +52,8 @@ function onBonus(n) { add(n) }
 
 const keyOf = (w, i) => `${w.id}-${i}`
 const starsOf = (w, i) => save.stars[keyOf(w, i)] || 0
-const unlocked = (w, i) => save.unlockAll || i === 0 || starsOf(w, i - 1) > 0
+// Un niveau déjà réussi reste ouvert, même si un niveau inséré avant lui (voyelles) n'est pas encore fait.
+const unlocked = (w, i) => save.unlockAll || i === 0 || starsOf(w, i) > 0 || starsOf(w, i - 1) > 0
 const worldStars = w => w.levels.reduce((s, _, i) => s + starsOf(w, i), 0)
 const stickers = computed(() => worlds.flatMap(w => w.levels.map((l, i) => ({ emoji: l.sticker, got: starsOf(w, i) > 0, title: l.title }))))
 

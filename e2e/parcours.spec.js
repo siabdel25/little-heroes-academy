@@ -1,6 +1,6 @@
 // Parcours complets : un niveau de chaque monde (quiz, association, carte avec recherche de chemin, ami à aider),
 // plus les niveaux qui ont une étape « J'apprends » ou la reconstruction de mots.
-// `E2E_ALL=1 npm run test:e2e` joue les 19 niveaux.
+// `E2E_ALL=1 npm run test:e2e` joue les 20 niveaux.
 import { test, expect } from './fixtures.js'
 import { debloquerTout, ouvrirNiveau, jouerNiveau, lireSauvegarde, MONDES } from './jeu.js'
 
@@ -10,13 +10,13 @@ const LECTURE = ['learn', 'quiz', 'match', 'maze', 'builder']
 
 // Épreuves attendues pour chaque niveau (même ordre que dans src/levels.js).
 const ATTENDU = {
-  arabe: [BASE, BASE, BASE, BASE, BASE, LECTURE, LECTURE, LECTURE, LECTURE],
+  arabe: [BASE, BASE, BASE, BASE, BASE, AVEC_CARTES, LECTURE, LECTURE, LECTURE, LECTURE],
   anglais: [BASE, BASE, BASE, BASE, AVEC_CARTES],
   islam: [BASE, AVEC_CARTES, AVEC_CARTES, AVEC_CARTES, AVEC_CARTES],
 }
 
 // Par défaut : le premier niveau de chaque monde + un niveau de chaque autre sorte d'épreuve.
-const PAR_DEFAUT = { arabe: [0, 5], anglais: [0, 4], islam: [0, 1, 2] }
+const PAR_DEFAUT = { arabe: [0, 5, 6], anglais: [0, 4], islam: [0, 1, 2] }
 
 const niveaux = []
 for (const monde of Object.keys(ATTENDU)) {

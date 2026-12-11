@@ -51,6 +51,7 @@ Jeu éducatif pour enfants de 6 à 10 ans (petits-enfants du propriétaire du pr
 - Vérifier chaque niveau à la main ne suffit pas : `npm run test:unit` génère 300 fois chaque niveau (aucune question en double dans une épreuve, bonne réponse valide) ou rejouer le niveau entier.
 - En shell, **`2>/dev/null` est dangereux** dans une commande : le reste de la ligne devient une redirection et les éditions qui suivent sont perdues en silence. Écrire `/dev/null` entre guillemets (`2>"/dev/null"`).
 - Un niveau d'islam (questions simples) donne des questions différentes à chaque épreuve **seulement si** son contenu en compte au moins 12 (quiz 5 + portes 3 + ami 4 ; 13 pour un ami à 5). En dessous, l'épreuve en manque fait un tirage au hasard dans le thème (révision). Niveau 1 : 12 questions, niveau 2 : 15. Toute question ajoutée doit être **relue par un adulte**.
+- Les étoiles sont enregistrées **par place** (`arabe-5`) : insérer un niveau au milieu d'un monde décale la progression des enfants. Augmenter `LAYOUT` dans `src/store.js` et décaler les clés dans `migrate()` (exemple : les voyelles, layout 2), avec un test dans `tests/store.test.js`. Ajouter à la fin d'un monde ne demande rien.
 - Après changement de `index.html` ou de configuration Vite, `dist/` est neuf mais le service worker d'une tablette déjà installée se met à jour au prochain lancement suivant.
 
 ## Méthode de travail
