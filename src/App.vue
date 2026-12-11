@@ -11,7 +11,7 @@ import InstallHelp from './components/InstallHelp.vue'
 import { worlds } from './levels.js'
 import { save, resetSave } from './store.js'
 import { install } from './install.js'
-import { sfx, speak, stopSpeaking } from './audio.js'
+import { sfx, speak, stopSpeaking, voiceReport } from './audio.js'
 
 // ---------- Navigation ----------
 const view = ref('home')            // home | world | play | between | result
@@ -94,7 +94,13 @@ const parent = reactive({ open: false, ok: false, a: 0, b: 0, input: '', confirm
 function openParent() {
   Object.assign(parent, { open: true, ok: false, a: 6 + Math.floor(Math.random() * 4), b: 6 + Math.floor(Math.random() * 4), input: '', confirm: false })
 }
-function checkParent() { if (Number(parent.input) === parent.a * parent.b) parent.ok = true; else parent.input = '' }
+function checkParent() {
+  if (Number(parent.input) !== parent.a * parent.b) { parent.input = ''; return }
+  parent.ok = true
+  voiceReport().then(r => { voices.value = r })
+}
+// Voix disponibles sur l'appareil : seulement dans l'espace parent, l'enfant n'en voit rien.
+const voices = ref(null)
 function doReset() { resetSave(); parent.open = false }
 </script>
 
@@ -229,6 +235,17 @@ function doReset() { resetSave(); parent.open = false }
           <div class="form-check form-switch fs-5 mb-2">
             <input id="sw-verse" v-model="save.verseVoice" class="form-check-input" type="checkbox"><label class="form-check-label" for="sw-verse">Voix de synthèse pour les versets du Coran</label>
             <div class="form-text">Si vous préférez une vraie récitation, coupez cette option et récitez vous-même, ou ajoutez des fichiers audio (voir le README).</div>
+          </div>
+          <div class="voice-check mb-3" role="status" aria-live="polite">
+            <template v-if="!voices">Recherche des voix de l'appareil…</template>
+            <template v-else-if="!voices.synth">⚠️ Ce navigateur ne sait pas lire à voix haute. Les textes restent affichés à l'écran.</template>
+            <template v-else-if="!voices.ar">
+              <strong>⚠️ Pas de voix arabe sur cet appareil.</strong>
+              Les mots arabes restent affichés avec leur prononciation en lettres latines, mais ils seront lus avec un mauvais accent ou pas du tout.
+              Pour en ajouter une (les menus varient selon les appareils) : sur Android, <em>Paramètres › Synthèse vocale › moteur Google › Installer les données vocales › arabe</em> ;
+              sur iPhone ou iPad, <em>Réglages › Accessibilité › Contenu énoncé › Voix › Arabe</em>. Puis relancez le jeu.
+            </template>
+            <template v-else>✅ Voix arabe disponible sur cet appareil.</template>
           </div>
           <div class="form-check form-switch fs-5 mb-3">
             <input id="sw-sound" v-model="save.sound" class="form-check-input" type="checkbox"><label class="form-check-label" for="sw-sound">Effets sonores</label>
