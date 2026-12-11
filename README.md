@@ -134,7 +134,7 @@ src/
 - Chaque niveau = 4 épreuves : quiz (5 questions), association (5 paires), carte au trésor (3 portes) et ami à aider (4 questions, ou 5 quand le niveau a assez de contenu : islam et lecture de mots). Les niveaux avec des choses à retenir (sourates, piliers, phrases) commencent par une étape « J'apprends ».
 - Points : +10 du premier coup, +5 sinon, +5 toutes les 3 bonnes réponses d'affilée, +5 par étoile ramassée, +50 par niveau.
 - 1 à 3 étoiles par niveau, un autocollant par niveau terminé.
-- Espace parent (protégé par une multiplication) : couper la voix, la voix de synthèse sur les versets ou les sons, débloquer tous les niveaux, remettre à zéro.
+- Espace parent (protégé par une multiplication) : couper la voix, la voix de synthèse sur les versets ou les sons, débloquer tous les niveaux, remettre à zéro. Il indique aussi si l'appareil a une voix arabe (« Pas de voix arabe sur cet appareil », avec où en ajouter une sur Android et sur iPhone/iPad).
 
 ## Les sourates
 
@@ -166,9 +166,12 @@ PW_CHANNEL=chrome npm run test:docker  # image Docker : parcours dedans, hors-li
 - `tests/` : génération des niveaux (5 quiz, 5 paires, 3 portes, 4 ou 5 questions d'ami ou 4 mots,
   3 choix sans doublon, bonne réponse valide, **aucune question en double dans une épreuve**) et
   cartes (7×9, symboles connus, tout atteignable depuis `S`, portes accessibles sans traverser le trésor).
+  `voices.test.js` : recherche de la voix d'une langue ; `store.test.js` : décalage des étoiles à l'arrivée
+  du niveau des voyelles, et choix des syllabes (même lettre, 3 voyelles).
 - `e2e/` : un « joueur automatique » (`jeu.js`) joue chaque épreuve, y compris la carte au trésor.
   `pwa.spec.js` vérifie le manifeste et les icônes, le jeu **sans réseau après la première visite**,
   les libellés en petit, l'absence de défilement latéral et les boutons ≥ 48 px sur téléphone.
+  `voix.spec.js` simule un appareil avec ou sans voix arabe et vérifie le message de l'espace parent.
   Aucun appel vers un site extérieur ni erreur JavaScript n'est toléré (`fixtures.js`).
 - Ces tests **ne vérifient ni le son, ni la voix, ni l'affichage d'une vraie tablette** : cela se
   contrôle à la main (`docs/MISE_EN_ROUTE.md`).
@@ -179,7 +182,8 @@ PW_CHANNEL=chrome npm run test:docker  # image Docker : parcours dedans, hors-li
 
 ## Limites connues et suite
 
-- **Voix arabe** : dépend des voix installées sur l'appareil. Sans voix arabe, le texte et la translittération restent affichés.
+- **Voix arabe** : dépend des voix installées sur l'appareil. Sans voix arabe, le texte et la translittération restent affichés, et l'espace parent le signale. Sur une syllabe seule (« Les petites voyelles »), certaines voix lisent le nom de la lettre au lieu du son : à écouter sur l'appareil.
+- **Sauvegarde** : les étoiles sont rangées par place du niveau (`arabe-5`). Insérer un niveau au milieu d'un monde demande de décaler les étoiles déjà gagnées (`migrate()` dans `src/store.js`).
 - **Hors-ligne** : les récitations mp3 (`public/audio/*.mp3`) sont mises en cache dès qu'elles sont écoutées une fois ; sans elles, la voix de synthèse reste disponible ou le texte s'affiche.
 - **3D / Blender** : Blender ne tourne pas dans le navigateur. Le MVP est en 2D (SVG + CSS). Pour la 3D : modéliser dans Blender, exporter en `.glb`, afficher avec Three.js.
 - **À faire** : voir `docs/ROADMAP.md` et `docs/TODO.md`.
