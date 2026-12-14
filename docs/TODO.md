@@ -31,6 +31,7 @@ Légende : 🔴 prioritaire · 🟡 important · 🟢 plus tard · 👤 demande 
 - [ ] 🟢 Mettre en place Prettier + ESLint (config simple, sans tout reformater d'un coup).
 
 - [x] 🔴 **Version Dockerisée, responsive et PWA, testée.** `Dockerfile` (construction Node, puis nginx sans privilèges), `nginx.conf` + `nginx-securite.conf` (cache, en-têtes de sécurité, aucun appel extérieur), `docker-compose.yml`, `scripts/test-docker.mjs`. *(Fait. Vérifié : image « healthy » ; les 9 parcours joués **dans le conteneur** ; service worker du conteneur et relance hors réseau ; écrans 320, 360, 768 et 1024 px sans débordement ni bouton < 48 px. Corrections venues de la revue et de ces tests : nom d'étape affiché sur téléphone, score sur une ligne, bouton « Espace parent » agrandi, défilement latéral supprimé, file de voix jamais mélangée entre deux questions.)*
+- [x] 🟡 **Réglages** dans le menu principal (demande du propriétaire, 14 déc. 2026, branche `reglages`) : « À propos » avec la version et la date du build ; « Partager le jeu » avec un QR code fabriqué sur l'appareil (paquet `qrcode`, aucun appel extérieur), visible seulement avec un code PIN admin. Le lien contient un code d'invitation qui change tous les 3 jours, **sans blocage** (choix du propriétaire : un ancien QR marche toujours). *(Tests : `tests/share.test.js`, `e2e/reglages.spec.js`. Penser à augmenter `version` dans `package.json` à chaque mise en ligne, c'est elle qu'affiche « À propos ».)*
 
 ## B. Arabe plus fin (v0.5)
 

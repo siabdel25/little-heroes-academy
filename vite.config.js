@@ -1,12 +1,20 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 // Application installable (PWA) : une fois ajoutée à l'écran d'accueil, la tablette garde le jeu
 // et le relance sans réseau. Aucun appel vers un site extérieur : tout est préparé dans `dist/`.
 export default defineConfig({
   // Chemins relatifs : le jeu marche aussi dans un sous-dossier (GitHub Pages, /jeu/ sur un serveur).
   base: './',
+  // Version affichée dans Réglages › À propos : celle de package.json, et la date du build.
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     vue(),
     VitePWA({

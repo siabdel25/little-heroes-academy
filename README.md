@@ -115,8 +115,10 @@ src/
 ├── levels.js           fabrique les mondes, niveaux et épreuves à partir de content.json
 ├── store.js            sauvegarde (points, étoiles, réglages) dans localStorage
 ├── audio.js            effets sonores (Web Audio), voix (Web Speech API), récitations mp3
+├── share.js            partage : code d'invitation qui change tous les 3 jours, code PIN admin
 ├── game.css            thème cartoon (couleurs vives, gros boutons)
 └── components/
+    ├── Settings.vue    « Réglages » : QR code de partage (code admin) et « À propos » (version)
     ├── Mascot.vue      Nour la chatte, Leo le renard, Hakim le hibou (SVG)
     ├── QuestionCard.vue une question à 3 gros boutons, « essaie encore » sans échec
     ├── LearnCards.vue  étape « J'apprends » : cartes à écouter et répéter
@@ -135,6 +137,7 @@ src/
 - Points : +10 du premier coup, +5 sinon, +5 toutes les 3 bonnes réponses d'affilée, +5 par étoile ramassée, +50 par niveau.
 - 1 à 3 étoiles par niveau, un autocollant par niveau terminé.
 - Espace parent (protégé par une multiplication) : couper la voix, la voix de synthèse sur les versets ou les sons, débloquer tous les niveaux, remettre à zéro. Il indique aussi si l'appareil a une voix arabe (« Pas de voix arabe sur cet appareil », avec où en ajouter une sur Android et sur iPhone/iPad).
+- **Réglages** (accueil, à côté de l'espace parent) : « À propos » affiche la version (celle de `package.json`) et la date de mise à jour ; « Partager le jeu » montre un QR code vers le jeu, derrière un **code PIN admin** (4 à 6 chiffres, choisi à la première ouverture, propre à chaque appareil, gardé en empreinte). Le lien porte un code `?invite=XXXX` qui change tous les 3 jours : ce n'est pas une protection (un ancien QR ouvre toujours le jeu). Code oublié : effacer les données du site dans le navigateur (la progression est effacée aussi). La remise à zéro de l'espace parent garde le code.
 
 ## Les sourates
 
@@ -171,6 +174,7 @@ PW_CHANNEL=chrome npm run test:docker  # image Docker : parcours dedans, hors-li
 - `e2e/` : un « joueur automatique » (`jeu.js`) joue chaque épreuve, y compris la carte au trésor.
   `pwa.spec.js` vérifie le manifeste et les icônes, le jeu **sans réseau après la première visite**,
   les libellés en petit, l'absence de défilement latéral et les boutons ≥ 48 px sur téléphone.
+  `reglages.spec.js` vérifie la version affichée et que le QR code n'apparaît qu'avec le bon code admin.
   `voix.spec.js` simule un appareil avec ou sans voix arabe et vérifie le message de l'espace parent.
   Aucun appel vers un site extérieur ni erreur JavaScript n'est toléré (`fixtures.js`).
 - Ces tests **ne vérifient ni le son, ni la voix, ni l'affichage d'une vraie tablette** : cela se

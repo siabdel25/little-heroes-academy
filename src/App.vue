@@ -8,6 +8,7 @@ import LearnCards from './components/LearnCards.vue'
 import WordBuilder from './components/WordBuilder.vue'
 import Emblem from './components/Emblem.vue'
 import InstallHelp from './components/InstallHelp.vue'
+import Settings from './components/Settings.vue'
 import { worlds } from './levels.js'
 import { save, resetSave } from './store.js'
 import { install } from './install.js'
@@ -103,6 +104,9 @@ function checkParent() {
 // Voix disponibles sur l'appareil : seulement dans l'espace parent, l'enfant n'en voit rien.
 const voices = ref(null)
 function doReset() { resetSave(); parent.open = false }
+
+// ---------- Réglages (partage par QR code réservé à l'admin, à propos) ----------
+const settingsOpen = ref(false)
 </script>
 
 <template>
@@ -144,8 +148,9 @@ function doReset() { resetSave(); parent.open = false }
             <span v-for="(s, i) in stickers" :key="i" class="sticker" :class="{ got: s.got }" :title="s.title">{{ s.got ? s.emoji : '❔' }}</span>
           </div>
         </div>
-        <div class="text-center mt-3">
+        <div class="d-flex flex-wrap gap-3 justify-content-center mt-3">
           <button class="btn-toon" @click="openParent">👨‍👩‍👧 Espace parent</button>
+          <button class="btn-toon" @click="sfx.click(); settingsOpen = true">⚙️ Réglages</button>
         </div>
       </section>
 
@@ -219,6 +224,8 @@ function doReset() { resetSave(); parent.open = false }
     </main>
 
     <div v-if="toast" class="toast-toon">{{ toast }}</div>
+
+    <Settings v-if="settingsOpen" @close="settingsOpen = false" />
 
     <!-- ESPACE PARENT -->
     <div v-if="parent.open" class="overlay">
